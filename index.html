@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moustafa Ashour Portfolio</title>
+<meta name="claude:search" content="A personal portfolio website for an AI and machine learning engineering student. Two featured case studies on Arabic speech recognition and a voice finance app, five selected projects in computer vision, NLP and machine learning, two full-stack apps, and the fields worked in. Opens with three small demo cards showing speech, SMS and image models at work; also called a developer portfolio or personal site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&family=Noto+Kufi+Arabic:wght@600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, a personal website: confident, precise, the work shown not told; short enough to read in two minutes
+   IDEA a survey map of a voice: speech drawn as contour bands that resolve into text and data
+   PICTURE three demo cards in the hero (listens, reads, sees); each case study carries its own figure; each project card a small drawing of its field
+   COLOUR sea #bfe3ee, land #fbfbf2, contour brown #a8551b, ink #13242e, route magenta #d6127e; night #0d1c24
+   TYPE Overpass 800 + Overpass, Noto Kufi Arabic for Arabic
+   LAYOUT hero; 2 case studies; 5 selected projects; 6 fields; experience; contact. Phone: one column */
+:root{color-scheme:light dark;--bg:light-dark(#fbfbf2,#0d1c24);--ink:light-dark(#13242e,#e9efe9);--sea:light-dark(#bfe3ee,#123341);--brown:light-dark(#a8551b,#e0965f);--mag:light-dark(#d6127e,#ff5fae);--mute:light-dark(#4d5d66,#a7b6bb);--line:light-dark(#d9d8c8,#25404c);--card:light-dark(#ffffff,#112631)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Overpass,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-weight:800;line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5.2vw,56px)}
+h2{font-size:clamp(28px,3.2vw,38px);margin-bottom:22px}
+h3{font-size:20px;line-height:1.2}
+p{margin:0 0 12px;max-width:68ch}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.sea{background:var(--sea)}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:22px;padding:8px max(5vw,16px)}
+nav b{font-weight:800;margin-right:auto;white-space:nowrap}
+nav .lk{display:flex;gap:20px;overflow-x:auto}
+nav a{text-decoration:none;font-weight:600;padding:10px 0;white-space:nowrap}
+nav a:hover,nav a.on{color:var(--mag)}
+a:focus-visible{outline:3px solid var(--mag);outline-offset:2px}
+.top{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px 56px;align-items:end}
+.role{font-size:18px;font-weight:600;margin:14px 0 10px}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:6px;border:2px solid var(--ink);font-weight:700;text-decoration:none;white-space:nowrap}
+.btn.p{background:var(--ink);color:var(--bg)}
+.btn:hover{border-color:var(--mag)}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px}
+.facts div{padding:12px 0 10px;border-top:2px solid var(--ink)}
+.facts strong{display:block;font-size:clamp(26px,3vw,34px);font-weight:800;line-height:1.1;white-space:nowrap}
+.facts span{font-size:14px;color:var(--mute)}
+.demos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:36px}
+.demo{background:var(--card);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:12px;box-shadow:0 1px 0 var(--line)}
+.demo header{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.demo header b{font-size:18px;font-weight:800}
+.demo header span{font-size:13px;color:var(--mute);text-align:right}
+.in{border-radius:10px;background:color-mix(in srgb,var(--sea) 45%,var(--card));padding:12px;min-height:96px;display:flex;align-items:center;gap:12px}
+.play{flex:none;width:40px;height:40px;border-radius:50%;background:var(--ink);display:grid;place-items:center}
+.play::after{content:"";border-left:12px solid var(--bg);border-top:8px solid transparent;border-bottom:8px solid transparent;margin-left:3px}
+.wave{flex:1;display:flex;align-items:center;gap:3px;height:56px}
+.wave i{flex:1;max-width:5px;border-radius:3px;background:var(--ink);opacity:.75}
+.wave i:nth-child(5n+2){background:var(--mag);opacity:1}
+.sms-in{font-size:14px;line-height:1.4;background:var(--card);border-radius:12px 12px 12px 3px;padding:9px 11px}
+.pet{flex:none;width:96px;height:84px}
+.pet+div{font-size:14px;color:var(--mute)}
+.arrow{height:14px;display:grid;place-items:center}
+.arrow::before{content:"";width:2px;height:14px;background:var(--ink)}
+.out{display:flex;flex-wrap:wrap;gap:6px;min-height:40px;align-content:flex-start}
+.out .t{font-size:17px;font-weight:600;width:100%}
+.out span{font-size:13px;font-weight:700;padding:4px 9px;border-radius:6px;background:var(--ink);color:var(--bg)}
+.out span.m{background:var(--mag);color:#fff}
+.demo footer{margin-top:auto;padding-top:10px;border-top:1px solid var(--line);display:flex;align-items:baseline;gap:8px}
+.demo footer b{font-size:26px;font-weight:800;color:var(--brown);line-height:1;white-space:nowrap}
+.demo footer span{font-size:13px;color:var(--mute)}
+@media(prefers-reduced-motion:no-preference){.wave i{animation:eq 1.6s ease-in-out infinite alternate;transform-origin:center}.wave i:nth-child(3n){animation-delay:-.5s}.wave i:nth-child(4n+1){animation-delay:-1.1s}@keyframes eq{from{transform:scaleY(.45)}to{transform:scaleY(1)}}}
+.case{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:28px 56px;align-items:start}
+.case+.case{margin-top:40px;padding-top:40px;border-top:2px solid var(--ink)}
+.kick{font-size:14px;font-weight:600;color:var(--brown);margin-bottom:8px}
+.case h3{font-size:clamp(23px,2.6vw,30px)}
+.case ul{margin:14px 0;padding-left:18px}
+.case li{margin-bottom:6px}
+.big{display:flex;flex-wrap:wrap;gap:8px 30px;margin:16px 0 4px}
+.big b{font-size:28px;font-weight:800;color:var(--brown);display:block;line-height:1.1;white-space:nowrap}
+.big span{font-size:13px;color:var(--mute)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px}
+.panel h4{font-size:15px;margin:0 0 12px}
+.panel h4+.bars{margin-bottom:22px}
+.bars{display:grid;gap:10px}
+.row{display:grid;grid-template-columns:8.6em minmax(0,1fr) 4em;align-items:center;gap:10px;font-size:15px}
+.track{height:20px;background:color-mix(in srgb,var(--sea) 60%,transparent);border-radius:3px;overflow:hidden}
+.bar{height:100%;background:var(--mute)}
+.bar.hi{background:var(--mag)}
+.row output{text-align:right;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.insight{margin:0;padding:10px 14px;border-left:4px solid var(--mag);background:color-mix(in srgb,var(--sea) 40%,transparent);font-size:15px;font-weight:600;max-width:none}
+.note{font-size:13px;color:var(--mute);margin:12px 0 0}
+.flow{display:grid;gap:8px}
+.step{display:grid;grid-template-columns:2.2em minmax(0,1fr);gap:12px;align-items:center;padding:10px 12px;border-radius:8px;background:color-mix(in srgb,var(--sea) 45%,transparent)}
+.step i{font-style:normal;font-weight:800;width:2.2em;height:2.2em;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--bg);font-size:14px}
+.step b{display:block}
+.step span{font-size:14px;color:var(--mute)}
+.step.out{background:var(--ink);color:var(--bg)}
+.step.out span{color:color-mix(in srgb,var(--bg) 75%,transparent)}
+.step.out i{background:var(--mag);color:#fff}
+.ar{font-family:"Noto Kufi Arabic",sans-serif}
+.panel h4.gap{margin-top:22px}
+.sms{display:grid;gap:10px}
+.bubble{background:color-mix(in srgb,var(--sea) 45%,transparent);border-radius:14px 14px 14px 4px;padding:12px 14px;font-size:15px;max-width:44ch}
+.bubble small{display:block;font-size:13px;font-weight:700;color:var(--mute);margin-bottom:4px}
+.fields-out{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr));gap:8px}
+.fields-out div{background:var(--ink);color:var(--bg);border-radius:8px;padding:8px 10px}
+.fields-out span{display:block;font-size:13px;color:color-mix(in srgb,var(--bg) 70%,transparent)}
+.fields-out b{display:block;font-size:15px;overflow-wrap:anywhere}
+.apps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.app{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.app ul{margin:0;padding-left:18px;font-size:15px}
+.app li{margin-bottom:4px}
+.stack{display:flex;flex-wrap:wrap;gap:6px}
+.stack span{font-size:13px;font-weight:600;padding:3px 9px;border-radius:4px;border:1.5px solid var(--line)}
+.lock{font-size:14px;color:var(--mute);font-weight:600;padding:10px 0}
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
+.card{grid-column:span 2;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:0 18px 16px;display:flex;flex-direction:column;gap:8px;overflow:hidden}
+.card:nth-child(-n+2){grid-column:span 3}
+.thumb{display:block;height:84px;margin:0 -18px 6px;background:color-mix(in srgb,var(--sea) 55%,var(--card))}
+.thumb svg{display:block;width:100%;height:100%}
+.card .meta{font-size:14px;color:var(--mute)}
+.card p{font-size:15px;margin:0}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:8px 16px;margin-top:auto;padding-top:10px;border-top:1px solid var(--line)}
+.foot b{font-size:22px;font-weight:800;color:var(--brown);line-height:1.1;white-space:nowrap}
+.foot span{display:block;font-size:13px;color:var(--mute)}
+.foot a{font-size:14px;font-weight:700;color:var(--mag);text-decoration:none;padding:10px 0;white-space:nowrap}
+.foot a:hover{text-decoration:underline}
+.more{margin:18px 0 0;font-size:15px;color:var(--mute);max-width:none}
+.fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 36px}
+.fields div{padding:14px 0 16px;border-top:2px solid var(--ink)}
+.fields h3{font-size:18px;margin-bottom:6px}
+.fields p{font-size:15px;margin:0}
+.fields small{display:block;font-size:13px;color:var(--brown);font-weight:700;margin-top:6px}
+.tl{display:grid;gap:18px}
+.tl article{display:grid;grid-template-columns:11em minmax(0,1fr);gap:4px 24px;border-top:2px solid var(--ink);padding-top:14px}
+.tl time{font-weight:700;color:var(--brown);white-space:nowrap}
+.tl h3{font-size:18px;margin-bottom:4px}
+.tl p{margin:0}
+.cert{margin-top:22px;font-size:15px;color:var(--mute);max-width:none}
+footer{background:var(--ink);color:var(--bg)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px;align-items:end}
+footer h2{margin-bottom:10px}
+footer .btn{border-color:var(--bg)}
+footer code{font-size:15px;overflow-wrap:anywhere}
+@media(max-width:960px){.demos{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.demo:last-child{grid-column:1/-1}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.card,.card:nth-child(-n+2){grid-column:span 1}.card:last-child:nth-child(odd){grid-column:1/-1}.fields{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.top,.case,.apps{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){nav b{display:none}}
+@media(max-width:600px){.demos{grid-template-columns:minmax(0,1fr)}.demo:last-child{grid-column:auto}.grid,.fields{grid-template-columns:minmax(0,1fr)}.card:last-child:nth-child(odd){grid-column:auto}.tl article{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:6.8em minmax(0,1fr) 3.6em;font-size:14px}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <b>Moustafa Ashour</b>
+  <div class="lk"><a href="#work">Work</a><a href="#projects">Projects</a><a href="#apps">Apps</a><a href="#fields">Skills</a><a href="#experience">Experience</a><a href="#contact">Contact</a></div>
+</div></nav>
+
+<header class="band sea"><div class="wrap">
+  <div class="top">
+    <div>
+      <h1>I build AI that listens, sees and reads, then ship it.</h1>
+      <p class="role">AI &amp; Machine Learning engineer · Computer and Communications Engineering, Alexandria University, 2027</p>
+      <p>Speech recognition, NLP, computer vision and deep learning, from the first notebook to a tested, deployed app.</p>
+      <div class="links">
+        <a class="btn p" href="#work">See my work</a>
+        <a class="btn" href="https://github.com/MoustafaAliAshour">GitHub</a>
+        <a class="btn" href="https://linkedin.com/in/moustafa-ashour0">LinkedIn</a>
+      </div>
+    </div>
+    <div class="facts">
+      <div><strong>3.6 / 4.0</strong><span>GPA, graduating 2027</span></div>
+      <div><strong>Top 5%</strong><span>of 3,000+ DEPI trainees</span></div>
+      <div><strong>2</strong><span>full-stack apps built</span></div>
+      <div><strong>6</strong><span>AI fields, all with code</span></div>
+    </div>
+  </div>
+  <div class="demos" aria-label="Three of my models at work">
+    <article class="demo">
+      <header><b>Listens</b><span>Arabic speech recognition</span></header>
+      <div class="in"><span class="play" aria-hidden="true"></span><div class="wave" id="wave" aria-hidden="true"></div></div>
+      <div class="arrow" aria-hidden="true"></div>
+      <div class="out"><div class="t ar" dir="rtl">دفعت ١٥٠ جنيه في Uber امبارح</div><span>150 EGP</span><span>Uber</span><span class="m">transport</span></div>
+      <footer><b>23.0%</b><span>word error rate, 10.6k test clips</span></footer>
+    </article>
+    <article class="demo">
+      <header><b>Reads</b><span>Bank SMS parser</span></header>
+      <div class="in"><div class="sms-in">Purchase of EGP 38.32 at NADA JUICE BAR OBOUR using card **9507 on 25 Sep 2026 07:58</div></div>
+      <div class="arrow" aria-hidden="true"></div>
+      <div class="out"><span class="m">debit</span><span>38.32 EGP</span><span>NADA JUICE BAR</span><span>card ••9507</span><span>25 Sep 07:58</span></div>
+      <footer><b>0.999</b><span>transaction F1, 2,200 messages</span></footer>
+    </article>
+    <article class="demo">
+      <header><b>Sees</b><span>Pet expression CNN</span></header>
+      <div class="in">
+        <svg class="pet" viewBox="0 0 96 84" aria-hidden="true">
+          <path d="M22 30 L26 6 L42 22 Z M74 30 L70 6 L54 22 Z" fill="var(--brown)"/>
+          <ellipse cx="48" cy="46" rx="30" ry="27" fill="var(--brown)"/>
+          <ellipse cx="48" cy="54" rx="17" ry="13" fill="var(--card)" opacity=".85"/>
+          <path d="M33 40 q5 -6 10 0 M53 40 q5 -6 10 0" stroke="var(--ink)" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <path d="M44 51 h8 l-4 4 z" fill="var(--ink)"/>
+          <path d="M40 58 q8 7 16 0" stroke="var(--ink)" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <path d="M8 14 v-8 h8 M80 6 h8 v8 M88 70 v8 h-8 M16 78 h-8 v-8" stroke="var(--mag)" stroke-width="3" fill="none"/>
+        </svg>
+        <div>Four classes: happy, sad, angry, other</div>
+      </div>
+      <div class="arrow" aria-hidden="true"></div>
+      <div class="out"><span class="m">happy</span><span>DenseNet121</span><span>transfer learning</span></div>
+      <footer><b>33% → 76%</b><span>test accuracy, scratch vs transfer</span></footer>
+    </article>
+  </div>
+</div></header>
+
+<section class="band" id="work"><div class="wrap">
+  <h2>Featured work</h2>
+
+  <article class="case">
+    <div>
+      <div class="kick">Speech · deep learning · 2026 · team of two</div>
+      <h3>Arabic speech recognition: LoRA beat full fine-tuning while training 2.2% of the model</h3>
+      <ul>
+        <li>Reproduced an AbjadNLP 2026 paper: fine-tuned the 300M-parameter XLS-R model on 34 hours of Common Voice Arabic, three ways.</li>
+        <li>Wrote CTC beam search with my own 3-gram language model, cutting word error rate by 5.8 points.</li>
+        <li>Error and fairness analysis by gender, age and dialect; Gradio demo; unit and end-to-end tests.</li>
+      </ul>
+      <div class="big"><div><b>23.0%</b><span>test WER, 10.6k clips</span></div><div><b>44×</b><span>smaller checkpoint</span></div><div><b>2.2%</b><span>of weights trained</span></div></div>
+      <div class="links"><a class="btn" href="https://github.com/MoustafaAliAshour/arabic-asr">Code on GitHub</a></div>
+    </div>
+    <div class="panel">
+      <h4>Word error rate on the test set (lower is better)</h4>
+      <div class="bars" id="wer"></div>
+      <h4>Decoding, same 400-clip subset</h4>
+      <div class="bars" id="dec"></div>
+      <p class="insight">At equal epochs LoRA still beat DoRA, 24.3% to 25.6%, in less than half the training time.</p>
+      <p class="note">Paper: Alshehri et al., AbjadNLP 2026, LoRA on the full training split.</p>
+    </div>
+  </article>
+
+  <article class="case">
+    <div>
+      <div class="kick">Graduation project · speech · NLP · LLMs · 2026–2027</div>
+      <h3>Masroofy: expenses from your voice and your bank SMS, logged automatically</h3>
+      <ul>
+        <li>Whisper speech-to-text, Arabic and Franco-Arabic normalisation, then field extraction by rules, with an LLM (Claude, OpenAI or local Ollama) for hard sentences and validated JSON.</li>
+        <li>SMS parser for Egyptian bank and wallet messages in Arabic and English: TF-IDF + logistic regression for transaction type and channel, a classifier that tells amount, fee and balance apart, and a B/I/O tagger that finds the merchant. Under 1 MB, runs on CPU.</li>
+        <li>Both shipped as Dockerised FastAPI services with 260+ automated tests.</li>
+      </ul>
+      <div class="big"><div><b>0.999</b><span>SMS transaction F1</span></div><div><b>94.3%</b><span>records fully correct</span></div><div><b>2,200</b><span>labelled messages</span></div></div>
+      <div class="links"><a class="btn" href="https://github.com/MoustafaAliAshour/Masroofy">Code on GitHub</a></div>
+    </div>
+    <div class="panel">
+      <h4>Voice: from speech to a record the user confirms</h4>
+      <div class="flow">
+        <div class="step"><i>1</i><div><b class="ar">دفعت ١٥٠ جنيه في Uber امبارح</b><span>"I paid 150 pounds for Uber yesterday"</span></div></div>
+        <div class="step"><i>2</i><div><b>Whisper, then normalise</b><span>Arabic digits to 150, unify letter forms, keep Franco words</span></div></div>
+        <div class="step"><i>3</i><div><b>Extract fields</b><span>rules first, LLM only when unsure</span></div></div>
+        <div class="step out"><i>✓</i><div><b>150.00 EGP · Uber · transport · yesterday</b><span>per-field confidence, saved after the user confirms</span></div></div>
+      </div>
+      <h4 class="gap">SMS: every bank message becomes a transaction</h4>
+      <div class="sms">
+        <div class="bubble"><small>SphinxCard · sample message</small>Purchase of EGP 38.32 at NADA JUICE BAR OBOUR using card **9507 on 25 Sep 2026 07:58. Avail. limit EGP 9,079.09</div>
+        <div class="fields-out">
+          <div><span>type</span><b>debit · card</b></div>
+          <div><span>amount</span><b>38.32 EGP</b></div>
+          <div><span>merchant</span><b>NADA JUICE BAR OBOUR</b></div>
+          <div><span>date</span><b>25 Sep 2026 07:58</b></div>
+          <div><span>card</span><b>••9507</b></div>
+          <div><span>confidence</span><b>0.987</b></div>
+        </div>
+      </div>
+    </div>
+  </article>
+</div></section>
+
+<section class="band sea" id="projects"><div class="wrap">
+  <h2>Selected projects</h2>
+  <div class="grid" id="grid"></div>
+  <p class="more">More on <a href="https://github.com/MoustafaAliAshour">GitHub</a>: models built from scratch (logistic and softmax regression, KNN, neural nets), A* search, and health prediction apps.</p>
+</div></section>
+
+<section class="band" id="apps"><div class="wrap">
+  <h2>Full-stack apps</h2>
+  <div class="apps">
+    <article class="app">
+      <div class="kick" style="margin:0">Graduation project · mobile + backend · 2026–2027</div>
+      <h3>Masroofy finance app</h3>
+      <p style="margin:0;font-size:15px">The app around the AI features: sign-in, accounts and live market data for saving and investing.</p>
+      <ul>
+        <li>React Native (Expo) mobile app in TypeScript.</li>
+        <li>Spring Boot 3.5 API: Firebase authentication, PostgreSQL with Flyway migrations.</li>
+        <li>Market data service: exchange rates, EGX stocks and the EGX30 index, gold and silver prices, fetched three times a day and kept as daily history for charts.</li>
+        <li>AI services (voice and SMS) plugged in as Docker containers behind the backend.</li>
+      </ul>
+      <div class="stack"><span>React Native</span><span>TypeScript</span><span>Spring Boot</span><span>PostgreSQL</span><span>Firebase</span><span>Docker</span></div>
+      <div class="foot"><div><b>4</b><span>services in one stack</span></div><a href="https://github.com/MoustafaAliAshour/Masroofy">Code ↗</a></div>
+    </article>
+    <article class="app">
+      <div class="kick" style="margin:0">Personal project · web app · 2026</div>
+      <h3>Saydali: pharmacy and natural remedies guide</h3>
+      <p style="margin:0;font-size:15px">An Arabic web app that installs on phones, for patients, doctors and pharmacists.</p>
+      <ul>
+        <li>Guide to 102 common Egyptian medicines plus import from Excel or CSV, and 58 natural recipes.</li>
+        <li>Checks interactions between medicines, herbs and recipes.</li>
+        <li>Three roles: patients, doctors verified by an admin, and admins with a full dashboard.</li>
+        <li>Monthly and yearly subscriptions through Paymob (cards, wallets, Fawry), and written consultations.</li>
+      </ul>
+      <div class="stack"><span>Node.js 22</span><span>SQLite</span><span>REST API</span><span>PWA</span><span>Paymob</span><span>Docker</span></div>
+      <div class="foot"><div><b>0</b><span>external npm packages</span></div><span class="lock">Private repository</span></div>
+    </article>
+  </div>
+</div></section>
+
+<section class="band sea" id="fields"><div class="wrap">
+  <h2>What I work with</h2>
+  <div class="fields" id="fl"></div>
+</div></section>
+
+<section class="band" id="experience"><div class="wrap">
+  <h2>Experience</h2>
+  <div class="tl">
+    <article><time>Oct 2024 – Jun 2025</time><div><h3>Data Scientist Trainee, Digital Egypt Pioneers Initiative (DEPI)</h3>
+      <p>Built and deployed ML models and cut pipeline runtime by 30%. Diabetes risk app on 96k+ records at 97.6% accuracy. Top 5% of 3,000+ trainees.</p></div></article>
+    <article><time>Aug – Sep 2026</time><div><h3>Cloud Architect Trainee, National Telecommunication Institute (NTI)</h3>
+      <p>120-hour programme, final score 95%. Scalable, highly available AWS architecture.</p></div></article>
+    <article><time>Expected Jul 2027</time><div><h3>B.Eng. Computer and Communications Engineering, Alexandria University</h3>
+      <p>GPA 3.6 / 4.0.</p></div></article>
+  </div>
+  <p class="cert"><b style="color:var(--ink)">Certifications:</b> AI Certification, EFE Egypt × Microsoft (2025) · AWS Academy Cloud Architecting and Cloud Foundations (2026) · NTI Cloud Architect, 95% (2026)</p>
+</div></section>
+
+<footer class="band" id="contact"><div class="wrap">
+  <div>
+    <h2>Let's talk</h2>
+    <p>Open to AI, ML and data internships and graduate roles.</p>
+    <p><code>es-moustafa.aly2027@alexu.edu.eg</code> · Alexandria, Egypt</p>
+  </div>
+  <div class="links">
+    <a class="btn" href="mailto:es-moustafa.aly2027@alexu.edu.eg">Email</a>
+    <a class="btn" href="https://github.com/MoustafaAliAshour">GitHub</a>
+    <a class="btn" href="https://linkedin.com/in/moustafa-ashour0">LinkedIn</a>
+  </div>
+</div></footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const GH='https://github.com/MoustafaAliAshour/';
+const P=[
+ {t:'Pet Expression Recognition',m:'Computer vision · deep learning',f:'cv',d:'Built VGG, ResNet, Inception, MobileNet and DenseNet from scratch, then used ImageNet transfer learning. DenseNet121 transfer more than doubled accuracy.',k:'Keras · TensorFlow · CNNs',n:['33% → 76%','test accuracy'],r:'Assignment4-Computer-Vision'},
+ {t:'Augmented Reality and Panoramas',m:'Computer vision',f:'cv2',d:'Video overlaid on a moving book cover with SIFT and homographies; panoramas stitched with my own DLT + RANSAC and inverse warping.',k:'OpenCV · NumPy · SIFT',n:['AR + mosaics','own homography code'],r:'Computer-Vision-Ass2'},
+ {t:'Fake News Detection',m:'NLP · machine learning',f:'nlp',d:'TF-IDF over about 45k articles, four classifiers compared, deployed as a Streamlit app.',k:'scikit-learn · Streamlit',n:['99.6%','best test accuracy'],r:'Fake-News'},
+ {t:'Clustering from Scratch',m:'Machine learning · deep learning · team',f:'ml',d:'K-Means, GMM, PCA and an autoencoder written from scratch, compared in six experiments on breast cancer data.',k:'NumPy · PyTorch',n:['6','experiments'],r:'Unsupervised-Clustering-Analysis'},
+ {t:'Diabetes Risk Prediction',m:'Data analysis · machine learning · DEPI',f:'data',d:'EDA on 96k+ records, SMOTE balancing and tuned XGBoost, deployed on Streamlit.',k:'XGBoost · scikit-learn · Streamlit',n:['97.6%','accuracy'],r:'diabetes_prediction_app'}
+];
+const thumb=p=>{let r=[...p.t].reduce((a,c)=>a*31+c.charCodeAt(0)|0,7)>>>0||7;const R=()=>(r=r*16807%2147483647)/2147483647;
+  const C=['var(--ink)','var(--brown)','var(--mag)'];let g='';
+  if(p.f=='cv'){const L=[3,5,5,2],X=L.map((_,i)=>75+i*50),Q=L.map((n,i)=>Array.from({length:n},(_,j)=>[X[i],42+(j-(n-1)/2)*15]));for(let i=0;i<3;i++)Q[i].forEach(a=>Q[i+1].forEach(b=>g+=`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="var(--ink)" stroke-width=".8" opacity=".35"/>`));Q.flat().forEach(([x,y],i)=>g+=`<circle cx="${x}" cy="${y}" r="5" fill="${C[i%5==0?2:1]}"/>`)}
+  else if(p.f=='cv2'){for(let x=0;x<300;x+=14)for(let y=0;y<84;y+=14){const v=R();g+=`<rect x="${x+1}" y="${y+1}" width="12" height="12" fill="${C[v>.85?2:v>.5?1:0]}" opacity="${(.15+.7*v).toFixed(2)}"/>`}g+=`<path d="M70 18 L232 10 L240 74 L62 68 Z" fill="none" stroke="var(--mag)" stroke-width="3"/>`}
+  else if(p.f=='nlp'){for(let y=14;y<80;y+=14){let x=14;while(x<286){const w=12+R()*44;g+=`<rect x="${x}" y="${y}" width="${Math.min(w,286-x).toFixed(1)}" height="6" rx="3" fill="${C[R()>.85?2:0]}" opacity=".7"/>`;x+=w+8}}}
+  else if(p.f=='data'){let x=10;for(let i=0;i<24;i++){const h=10+60*R();g+=`<rect x="${x}" y="${(78-h).toFixed(1)}" width="9" height="${h.toFixed(1)}" fill="${C[h>58?2:0]}" opacity=".7"/>`;x+=12}}
+  else{for(let i=0;i<46;i++){const cl=i%2,cx=cl?190:110,cy=cl?34:52;g+=`<circle cx="${(cx+(R()-.5)*120).toFixed(1)}" cy="${(cy+(R()-.5)*50).toFixed(1)}" r="4" fill="${C[cl?2:0]}" opacity=".75"/>`}}
+  return `<span class="thumb" aria-hidden="true"><svg viewBox="0 0 300 84" preserveAspectRatio="xMidYMid slice">${g}</svg></span>`};
+document.getElementById('grid').innerHTML=P.map(p=>`<article class="card">${thumb(p)}
+  <h3>${esc(p.t)}</h3><div class="meta">${esc(p.m)}</div><p>${esc(p.d)}</p><div class="meta">${esc(p.k)}</div>
+  <div class="foot"><div><b>${esc(p.n[0])}</b><span>${esc(p.n[1])}</span></div><a href="${GH+encodeURIComponent(p.r)}">Code ↗</a></div></article>`).join('');
+
+const F=[['Speech processing','XLS-R / wav2vec 2.0, Whisper, CTC, beam search, n-gram language models','Arabic ASR · Masroofy'],
+ ['NLP','Arabic text normalisation, sequence tagging, TF-IDF, text classification','Masroofy · Fake News'],
+ ['Computer vision','CNNs, transfer learning, OpenCV, SIFT, homography, image stitching','Pet Expressions · AR'],
+ ['Deep learning','PyTorch, TensorFlow, Keras, Hugging Face Transformers, LoRA / DoRA, autoencoders','Arabic ASR · Pet Expressions'],
+ ['Machine learning and data','scikit-learn, XGBoost, K-Means, GMM, PCA, Pandas, SQL, EDA, Tableau','Diabetes · Clustering'],
+ ['LLMs, full-stack and deployment','Claude and OpenAI APIs, Ollama, FastAPI, Spring Boot, Node.js, React Native, PostgreSQL, Docker, AWS','Masroofy · Saydali']];
+document.getElementById('fl').innerHTML=F.map(([h,p,u])=>`<div><h3>${esc(h)}</h3><p>${esc(p)}</p><small>Used in ${esc(u)}</small></div>`).join('');
+
+const bars=(id,rows,max)=>{document.getElementById(id).innerHTML=rows.map(([l,v,c])=>`<div class="row"><span>${l}</span><div class="track"><div class="bar ${c||''}" style="width:${v/max*100}%"></div></div><output>${v.toFixed(1)}%</output></div>`).join('')};
+bars('wer',[['LoRA',23.04,'hi'],['Full fine-tune',24.28],['DoRA',25.6],['Paper, LoRA',36.1]],40);
+bars('dec',[['Greedy',25.24],['Beam search',24.92],['Beam + 3-gram',19.47,'hi']],40);
+
+const navA=[...document.querySelectorAll('nav .lk a')];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)navA.forEach(a=>a.classList.toggle('on',a.getAttribute('href')=='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('section[id],footer[id]').forEach(el=>io.observe(el));
+
+{let r=11,h='';const R=()=>(r=r*16807%2147483647)/2147483647;for(let i=0;i<34;i++){const e=Math.max(.12,Math.abs(Math.sin(i/4.2))*(.5+.5*R()));h+=`<i style="height:${Math.round(e*100)}%"></i>`}document.getElementById('wave').innerHTML=h;}
+}
+</script>
+</body>
+</html>

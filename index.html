@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Moustafa Ashour Portfolio</title>
-<meta name="claude:search" content="A personal portfolio website for an AI and machine learning engineering student. Two featured case studies on Arabic speech recognition and a voice finance app, five selected projects in computer vision, NLP and machine learning, two full-stack apps, and the fields worked in. Projects open in detail dialogs and the speech results chart has tabs for methods, cost and fairness by gender, age and dialect. Opens with three small demo cards showing speech, SMS and image models at work; also called a developer portfolio or personal site.">
+<meta name="claude:search" content="A personal portfolio website for an AI and machine learning engineering student. Two featured case studies on Arabic speech recognition and a voice finance app, five selected projects in computer vision, NLP and machine learning, two full-stack apps, and the fields worked in. A playground has a LoRA parameter calculator, a word error rate calculator with word alignment, a K-Means clustering canvas and a convolution filter demo. Projects open in detail dialogs and the speech results chart has tabs for methods, cost and fairness by gender, age and dialect. Opens with three small demo cards showing speech, SMS and image models at work; also called a developer portfolio or personal site.">
 <meta name="description" content="Moustafa Ashour, AI and machine learning engineer: Arabic speech recognition, NLP, computer vision, deep learning and full-stack apps.">
 <meta name="theme-color" content="#bfe3ee">
 <link rel="canonical" href="https://moustafaaliashour.github.io/">
@@ -39,6 +39,55 @@ p{margin:0 0 12px;max-width:68ch}
 .wrap{max-width:1180px;margin:0 auto}
 .band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
 .sea{background:var(--sea)}
+.lab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.tool{background:var(--card);border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:14px}
+.tool h3{font-size:22px}
+.tool>p{margin:0;font-size:15px;color:var(--mute)}
+.ctl{display:grid;gap:6px}
+.ctl label{font-size:14px;font-weight:700;display:flex;justify-content:space-between;gap:10px}
+.ctl output{font-variant-numeric:tabular-nums;color:var(--mag)}
+input[type=range]{width:100%;height:44px;accent-color:var(--mag);margin:0}
+.checks{display:flex;flex-wrap:wrap;gap:8px 18px}
+.checks label{display:flex;align-items:center;gap:8px;font-size:15px;min-height:44px;cursor:pointer}
+.checks input{width:20px;height:20px;accent-color:var(--mag);margin:0}
+.mx{position:relative;height:150px}
+.mx svg{position:absolute;inset:0;width:100%;height:100%}
+.mx text{font:600 13px Overpass,sans-serif;fill:var(--ink)}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.kpis div{border-top:2px solid var(--ink);padding-top:8px}
+.kpis b{display:block;font-size:clamp(20px,2.4vw,26px);font-weight:800;line-height:1.1;white-space:nowrap;font-variant-numeric:tabular-nums}
+.kpis span{font-size:13px;color:var(--mute)}
+.match{font-size:14px;font-weight:600;padding:8px 12px;border-radius:8px;background:color-mix(in srgb,var(--sea) 55%,transparent);margin:0}
+.ta{width:100%;font:16px/1.5 Overpass,"Noto Kufi Arabic",sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:8px;padding:8px 10px;resize:vertical;min-height:48px}
+.ta:focus{outline:none;border-color:var(--mag)}
+.align{display:flex;flex-wrap:wrap;gap:6px;padding:12px;border-radius:8px;background:var(--bg);min-height:56px;font-size:16px}
+.align span{padding:3px 8px;border-radius:5px;line-height:1.4}
+.align .c{background:color-mix(in srgb,var(--sea) 70%,transparent)}
+.align .s{background:var(--mag);color:#fff}
+.align .s small{opacity:.8;text-decoration:line-through;margin-inline-end:4px}
+.align .d{background:var(--line);text-decoration:line-through;color:var(--mute)}
+.align .i{border:1.5px dashed var(--brown);color:var(--brown)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mute)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:5px}
+.normo{font-size:14px;color:var(--mute);margin:0;overflow-wrap:anywhere}
+@media(max-width:900px){.lab{grid-template-columns:minmax(0,1fr)}}
+.lab+h3.sub{font-size:22px;margin:34px 0 6px}
+.cv{position:relative;width:100%;aspect-ratio:4/3;border-radius:8px;background:var(--bg);overflow:hidden;touch-action:none;cursor:crosshair}
+.cv canvas{position:absolute;inset:0;width:100%;height:100%}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.btns button{min-height:44px;padding:0 16px;border-radius:8px;border:2px solid var(--ink);background:transparent;color:var(--ink);font:700 14px Overpass,sans-serif;cursor:pointer}
+.btns button.p{background:var(--ink);color:var(--bg)}
+.btns button:hover{border-color:var(--mag)}
+.btns button:focus-visible,input:focus-visible{outline:3px solid var(--mag);outline-offset:2px}
+.stat{font-size:14px;color:var(--mute);margin:0;font-variant-numeric:tabular-nums}
+.conv{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px;align-items:center}
+.conv .cv{aspect-ratio:1}
+.conv .cv canvas{image-rendering:pixelated}
+.kern{display:grid;grid-template-columns:repeat(3,2.6em);gap:3px}
+.kern span{display:grid;place-items:center;height:2.6em;border-radius:4px;background:color-mix(in srgb,var(--sea) 60%,transparent);font-weight:700;font-size:14px;font-variant-numeric:tabular-nums}
+.kern span.neg{background:color-mix(in srgb,var(--mag) 25%,transparent)}
+.cap2{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px;font-size:13px;color:var(--mute);text-align:center}
+@media(max-width:520px){.kern{grid-template-columns:repeat(3,2.1em)}.kern span{height:2.1em;font-size:12px}}
 #prog{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--mag);z-index:6}
 nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;align-items:center;gap:22px;padding:8px max(5vw,16px)}
@@ -210,7 +259,7 @@ dialog li{margin-bottom:8px}
 <div id="prog" aria-hidden="true"></div>
 <nav><div class="wrap">
   <b>Moustafa Ashour</b>
-  <div class="lk"><a href="#work">Work</a><a href="#projects">Projects</a><a href="#apps">Apps</a><a href="#fields">Skills</a><a href="#experience">Experience</a><a href="#contact">Contact</a></div>
+  <div class="lk"><a href="#work">Work</a><a href="#lab">Playground</a><a href="#projects">Projects</a><a href="#apps">Apps</a><a href="#fields">Skills</a><a href="#experience">Experience</a><a href="#contact">Contact</a></div>
 </div></nav>
 
 <header class="band sea"><div class="wrap">
@@ -337,14 +386,66 @@ dialog li{margin-bottom:8px}
   </article>
 </div></section>
 
-<section class="band sea" id="projects"><div class="wrap">
+<section class="band sea" id="lab"><div class="wrap">
+  <h2>Playground</h2>
+  <p style="margin-top:-12px;margin-bottom:22px">Two ideas from my speech project you can try yourself.</p>
+  <div class="lab">
+    <article class="tool" aria-labelledby="loraT">
+      <h3 id="loraT">How LoRA trains 2% of a 300M model</h3>
+      <p>Instead of updating a big weight matrix W, LoRA learns two thin matrices B and A of rank r. Move the slider to see what that costs for XLS-R (24 layers, width 1,024).</p>
+      <div class="mx" id="mx" aria-hidden="true"><svg></svg></div>
+      <div class="ctl"><label for="rank">Rank r <output id="rankO">16</output></label><input type="range" id="rank" min="0" max="8" step="1" value="4" aria-describedby="loraKpi"></div>
+      <div class="checks">
+        <label><input type="checkbox" id="mAtt" checked> Attention layers</label>
+        <label><input type="checkbox" id="mFfn" checked> Feed-forward layers</label>
+        <label><input type="checkbox" id="mDora"> DoRA (adds magnitudes)</label>
+      </div>
+      <div class="kpis" id="loraKpi" aria-live="polite"></div>
+      <p class="match" id="loraM"></p>
+    </article>
+    <article class="tool" aria-labelledby="werT">
+      <h3 id="werT">Word error rate, word by word</h3>
+      <p>WER counts the substitutions, deletions and insertions needed to turn the model's output into the reference, divided by the number of reference words.</p>
+      <div class="ctl"><label for="ref">Reference (what was said)</label><textarea class="ta" id="ref" rows="2" dir="auto" spellcheck="false"></textarea></div>
+      <div class="ctl"><label for="hyp">Model output</label><textarea class="ta" id="hyp" rows="2" dir="auto" spellcheck="false"></textarea></div>
+      <div class="samples" id="werS"></div>
+      <div class="checks"><label><input type="checkbox" id="norm" checked> Normalise Arabic first (diacritics, Alef forms, digits)</label></div>
+      <div class="align" id="werA" dir="auto" aria-live="polite"></div>
+      <div class="legend"><span><i style="background:var(--mag)"></i>substituted</span><span><i style="background:var(--line)"></i>deleted</span><span><i style="border:1.5px dashed var(--brown)"></i>inserted</span></div>
+      <div class="kpis" id="werK"></div>
+      <p class="normo" id="werN"></p>
+    </article>
+  </div>
+  <h3 class="sub">Classic ideas, live in your browser</h3>
+  <p style="margin-bottom:22px">Not from a project: two building blocks of ML and vision, written from scratch for this page.</p>
+  <div class="lab">
+    <article class="tool" aria-labelledby="kmT">
+      <h3 id="kmT">K-Means clustering</h3>
+      <p>Click or tap to add points, choose k, then step through the algorithm: assign each point to its nearest centre, move each centre to the mean of its points, repeat.</p>
+      <div class="cv" id="kmBox"><canvas id="km" aria-label="Clustering canvas: click to add points"></canvas></div>
+      <div class="ctl"><label for="kk">Clusters k <output id="kkO">3</output></label><input type="range" id="kk" min="2" max="6" value="3"></div>
+      <div class="btns"><button class="p" type="button" id="kmStep">Step</button><button type="button" id="kmRun">Run to convergence</button><button type="button" id="kmNew">New data</button><button type="button" id="kmClr">Clear</button></div>
+      <p class="stat" id="kmS" aria-live="polite"></p>
+    </article>
+    <article class="tool" aria-labelledby="cvT">
+      <h3 id="cvT">Convolution, the core of a CNN</h3>
+      <p>Draw on the left grid. A 3×3 kernel slides over every pixel and the right grid shows the result: the same operation the first layer of a CNN learns.</p>
+      <div class="samples" id="kSel"></div>
+      <div class="conv"><div class="cv" id="cIn"><canvas id="cvIn" width="28" height="28" aria-label="Drawing grid, 28 by 28 pixels"></canvas></div><div class="kern" id="kern" aria-label="Kernel values"></div><div class="cv"><canvas id="cvOut" width="28" height="28" aria-label="Filtered output"></canvas></div></div>
+      <div class="cap2"><span>input, 28 × 28</span><span>kernel</span><span>output</span></div>
+      <div class="btns"><button type="button" id="cvClr">Clear</button><button type="button" id="cvDemo">Draw a 7</button></div>
+    </article>
+  </div>
+</div></section>
+
+<section class="band" id="projects"><div class="wrap">
   <h2>Selected projects</h2>
   <div class="grid" id="grid"></div>
   <p class="more">More on <a href="https://github.com/MoustafaAliAshour">GitHub</a>: models built from scratch (logistic and softmax regression, KNN, neural nets), A* search, and health prediction apps.</p>
   <div class="gh" id="gh"><h3>Latest on GitHub</h3><ul id="ghl"></ul></div>
 </div></section>
 
-<section class="band" id="apps"><div class="wrap">
+<section class="band sea" id="apps"><div class="wrap">
   <h2>Full-stack apps</h2>
   <div class="apps">
     <article class="app">
@@ -376,12 +477,12 @@ dialog li{margin-bottom:8px}
   </div>
 </div></section>
 
-<section class="band sea" id="fields"><div class="wrap">
+<section class="band" id="fields"><div class="wrap">
   <h2>What I work with</h2>
   <div class="fields" id="fl"></div>
 </div></section>
 
-<section class="band" id="experience"><div class="wrap">
+<section class="band sea" id="experience"><div class="wrap">
   <h2>Experience</h2>
   <div class="tl">
     <article><time>Oct 2024 – Jun 2025</time><div><h3>Data Scientist Trainee, Digital Egypt Pioneers Initiative (DEPI)</h3>
@@ -532,6 +633,87 @@ const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
   if(!RM){scan.style.opacity='.8';scan.classList.remove('scanline');void scan.getBBox();scan.classList.add('scanline');setTimeout(()=>scan.style.opacity='0',1000)}
   out.innerHTML=`<span class="m">${esc(k)}</span><span>DenseNet121</span><span>transfer learning</span>`});
 }
+/* Playground: LoRA calculator */
+{const RS=[1,2,4,8,16,32,64,128,256],L=24,d=1024,ff=4096,head=d*36+36,base=315461076,full=311265444;
+ const rk=document.getElementById('rank'),ro=document.getElementById('rankO'),att=document.getElementById('mAtt'),ffn=document.getElementById('mFfn'),dora=document.getElementById('mDora'),kp=document.getElementById('loraKpi'),mt=document.getElementById('loraM'),sv=document.querySelector('#mx svg');
+ const fmt=n=>n>=1e6?(n/1e6).toFixed(n>=1e7?1:2)+'M':n>=1e3?(n/1e3).toFixed(0)+'K':String(n);
+ const calc=()=>{const r=RS[+rk.value];let a=0;if(att.checked)a+=4*r*2*d+(dora.checked?4*d:0);if(ffn.checked)a+=2*r*(d+ff)+(dora.checked?ff+d:0);const t=L*a+head;return{r,t,pct:t/(base+t-head)*100,mb:t*4/1e6}};
+ const draw=()=>{const W=sv.clientWidth,H=sv.clientHeight;if(!W)return;const {r}=calc(),S=Math.min(H-26,W*0.34),t=Math.max(3,Math.min(S*0.5,S*Math.log2(r+1)/18));
+   const x0=4,y0=4,x1=x0+S+W*0.08,bx=x1,ax=bx+t+14;
+   sv.innerHTML=`<rect x="${x0}" y="${y0}" width="${S}" height="${S}" rx="4" fill="var(--line)"/><text x="${x0+S/2}" y="${y0+S/2}" text-anchor="middle">W frozen</text><text x="${x0+S/2}" y="${y0+S+18}" text-anchor="middle" style="fill:var(--mute)">1,024 × 1,024</text>
+   <text x="${x0+S+W*0.04}" y="${y0+S/2+5}" text-anchor="middle" font-size="20">+</text>
+   <rect x="${bx}" y="${y0}" width="${t}" height="${S}" rx="2" fill="var(--mag)"/><text x="${bx+t/2}" y="${y0+S+18}" text-anchor="middle">B</text>
+   <rect x="${ax}" y="${y0}" width="${S}" height="${t}" rx="2" fill="var(--brown)"/><text x="${ax+S/2}" y="${y0+t+18}" text-anchor="middle">A</text>
+   <text x="${ax}" y="${y0+S}" style="fill:var(--mute)">rank ${r}: ${(2*r*d).toLocaleString('en-US')} trainable vs ${(d*d).toLocaleString('en-US')}</text>`};
+ const upd=()=>{const c=calc();ro.textContent=c.r;rk.setAttribute('aria-valuetext','rank '+c.r);
+   kp.innerHTML=`<div><b>${fmt(c.t)}</b><span>trainable parameters</span></div><div><b>${c.pct.toFixed(2)}%</b><span>of the model</span></div><div><b>${c.mb.toFixed(1)} MB</b><span>checkpoint (vs 1,262)</span></div>`;
+   const mine=c.r==16&&att.checked&&ffn.checked;
+   mt.textContent=mine?(dora.checked?'Exactly my DoRA run: 7,335,972 parameters, 25.6% WER.':'Exactly my LoRA run: 7,114,788 parameters, 23.0% WER.'):`Full fine-tuning trains ${fmt(full)}; this setting trains ${(full/c.t).toFixed(0)}× fewer.`;draw()};
+ [rk,att,ffn,dora].forEach(e=>e.addEventListener('input',upd));new ResizeObserver(draw).observe(sv);upd();}
+/* Playground: WER with alignment */
+{const ref=document.getElementById('ref'),hyp=document.getElementById('hyp'),nm=document.getElementById('norm'),A=document.getElementById('werA'),K=document.getElementById('werK'),N=document.getElementById('werN'),SS=document.getElementById('werS');
+ const EX=[['Arabic','هذا ذلك الكتاب الذي قرأته بعد الدرس','هزا ذلك الكتاب اللي قرأته بعض الدرس اليوم'],['Diacritics','ذَهَبَ أحمد إلى المدرسة ١٥ مرة','ذهب احمد الى المدرسة 15 مرة'],['English','i paid one hundred fifty pounds for uber yesterday','i paid a hundred and fifty pounds for uber']];
+ SS.innerHTML=EX.map((e,i)=>`<button class="mini" type="button" data-i="${i}" aria-pressed="${i==0}">${e[0]}</button>`).join('');
+ const norm=t=>t.normalize('NFKC').replace(/[ً-ٰٟـ]/g,'').replace(/[أإآٱ]/g,'ا').replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace(/[^\p{L}\p{N}\s]/gu,' ').toLowerCase();
+ const tok=t=>(nm.checked?norm(t):t.toLowerCase()).split(/\s+/).filter(Boolean);
+ const run=()=>{const r=tok(ref.value),h=tok(hyp.value),n=r.length,m=h.length;
+  if(!n){A.textContent='Type a reference sentence.';K.innerHTML='';N.textContent='';return}
+  const D=Array.from({length:n+1},(_,i)=>{const a=new Array(m+1).fill(0);a[0]=i;return a});for(let j=0;j<=m;j++)D[0][j]=j;
+  for(let i=1;i<=n;i++)for(let j=1;j<=m;j++)D[i][j]=Math.min(D[i-1][j-1]+(r[i-1]==h[j-1]?0:1),D[i-1][j]+1,D[i][j-1]+1);
+  const ops=[];let i=n,j=m,S=0,De=0,I=0;
+  while(i>0||j>0){if(i>0&&j>0&&D[i][j]==D[i-1][j-1]+(r[i-1]==h[j-1]?0:1)){ops.push(r[i-1]==h[j-1]?['c',r[i-1]]:['s',h[j-1],r[i-1]]);if(r[i-1]!=h[j-1])S++;i--;j--}
+   else if(i>0&&D[i][j]==D[i-1][j]+1){ops.push(['d',r[i-1]]);De++;i--}else{ops.push(['i',h[j-1]]);I++;j--}}
+  ops.reverse();
+  A.innerHTML=ops.map(o=>o[0]=='s'?`<span class="s"><small>${esc(o[2])}</small>${esc(o[1])}</span>`:`<span class="${o[0]}">${esc(o[1])}</span>`).join('');
+  const w=(S+De+I)/n*100;
+  K.innerHTML=`<div><b>${w.toFixed(1)}%</b><span>WER, ${n} reference words</span></div><div><b>${S} · ${De} · ${I}</b><span>subs · dels · ins</span></div><div><b>${(100-w).toFixed(1)}%</b><span>word accuracy</span></div>`;
+  N.textContent=nm.checked?'Normalised: '+r.join(' ')+'  →  '+h.join(' '):'Raw text: diacritics and letter forms count as errors.'};
+ SS.addEventListener('click',e=>{const b=e.target.closest('.mini');if(!b)return;const x=EX[b.dataset.i];ref.value=x[1];hyp.value=x[2];[...SS.children].forEach(c=>c.setAttribute('aria-pressed',c==b));run()});
+ let tm;[ref,hyp].forEach(t=>t.addEventListener('input',()=>{[...SS.children].forEach(c=>c.setAttribute('aria-pressed','false'));clearTimeout(tm);tm=setTimeout(run,120)}));nm.addEventListener('change',run);
+ ref.value=EX[0][1];hyp.value=EX[0][2];run();}
+/* Classic: K-Means */
+{const box=document.getElementById('kmBox'),cv=document.getElementById('km'),cx=cv.getContext('2d'),kk=document.getElementById('kk'),kO=document.getElementById('kkO'),st=document.getElementById('kmS');
+ const COL=['#d6127e','#a8551b','#3d7ea6','#e0a400','#13242e','#7d8f2a'];let pts=[],C=[],it=0,done=false,seed=5;
+ const R=()=>(seed=seed*16807%2147483647)/2147483647,g=()=>{let u=0;for(let i=0;i<6;i++)u+=R();return u/6-.5};
+ const gen=()=>{pts=[];const k=3+Math.floor(R()*2);for(let c=0;c<k;c++){const mx=.15+R()*.7,my=.15+R()*.7;for(let i=0;i<28;i++)pts.push({x:mx+g()*.35,y:my+g()*.35,c:-1})}reset()};
+ const reset=()=>{const k=+kk.value;C=[];const pool=pts.slice();for(let i=0;i<k&&pool.length;i++){const j=Math.floor(R()*pool.length);C.push({x:pool[j].x,y:pool[j].y});pool.splice(j,1)}pts.forEach(p=>p.c=-1);it=0;done=false;draw()};
+ const step=()=>{if(!pts.length||!C.length)return;let ch=0;pts.forEach(p=>{let b=0,bd=1e9;C.forEach((c,i)=>{const d=(p.x-c.x)**2+(p.y-c.y)**2;if(d<bd){bd=d;b=i}});if(p.c!=b){p.c=b;ch++}});
+  C.forEach((c,i)=>{const m=pts.filter(p=>p.c==i);if(m.length){c.x=m.reduce((a,p)=>a+p.x,0)/m.length;c.y=m.reduce((a,p)=>a+p.y,0)/m.length}});it++;done=ch==0;draw()};
+ const inertia=()=>pts.reduce((a,p)=>p.c<0?a:a+(p.x-C[p.c].x)**2+(p.y-C[p.c].y)**2,0);
+ const draw=()=>{const W=box.clientWidth,H=box.clientHeight,dp=devicePixelRatio||1;if(!W)return;cv.width=W*dp;cv.height=H*dp;cx.setTransform(dp,0,0,dp,0,0);cx.clearRect(0,0,W,H);
+  const ink=getComputedStyle(box).color;
+  pts.forEach(p=>{cx.beginPath();cx.arc(p.x*W,p.y*H,4.5,0,7);cx.fillStyle=p.c<0?ink:COL[p.c];cx.globalAlpha=p.c<0?.45:.85;cx.fill()});cx.globalAlpha=1;
+  C.forEach((c,i)=>{const x=c.x*W,y=c.y*H;cx.lineWidth=3;cx.strokeStyle=ink;cx.fillStyle=COL[i];cx.beginPath();cx.moveTo(x-9,y-9);cx.lineTo(x+9,y+9);cx.moveTo(x+9,y-9);cx.lineTo(x-9,y+9);cx.stroke();cx.beginPath();cx.arc(x,y,6,0,7);cx.fill();cx.stroke()});
+  st.textContent=!pts.length?'Click to add points.':it==0?`${pts.length} points, ${C.length} random starting centres. Press Step.`:`Iteration ${it} · inertia ${inertia().toFixed(3)}${done?' · converged':''}`};
+ box.addEventListener('pointerdown',e=>{const b=box.getBoundingClientRect();pts.push({x:(e.clientX-b.left)/b.width,y:(e.clientY-b.top)/b.height,c:-1});if(C.length<+kk.value)reset();else{done=false;draw()}});
+ document.getElementById('kmStep').addEventListener('click',step);
+ document.getElementById('kmRun').addEventListener('click',()=>{let n=0;const go=()=>{step();if(!done&&++n<50)setTimeout(go,RM?0:280)};go()});
+ document.getElementById('kmNew').addEventListener('click',gen);
+ document.getElementById('kmClr').addEventListener('click',()=>{pts=[];C=[];it=0;draw()});
+ kk.addEventListener('input',()=>{kO.textContent=kk.value;reset()});
+ new ResizeObserver(draw).observe(box);gen();}
+/* Classic: convolution */
+{const N=28,inC=document.getElementById('cvIn'),outC=document.getElementById('cvOut'),ix=inC.getContext('2d'),ox=outC.getContext('2d'),kEl=document.getElementById('kern'),kS=document.getElementById('kSel');
+ const K={'Edges':[-1,-1,-1,-1,8,-1,-1,-1,-1],'Vertical lines':[-1,2,-1,-1,2,-1,-1,2,-1],'Horizontal lines':[-1,-1,-1,2,2,2,-1,-1,-1],'Blur':[1,1,1,1,1,1,1,1,1].map(v=>v/9),'Sharpen':[0,-1,0,-1,5,-1,0,-1,0],'Emboss':[-2,-1,0,-1,1,1,0,1,2]};
+ let ker='Edges',img=new Float32Array(N*N);
+ kS.innerHTML=Object.keys(K).map(k=>`<button class="mini" type="button" data-k="${k}" aria-pressed="${k==ker}">${k}</button>`).join('');
+ const render=()=>{const ink=[19,36,46],bg=[251,251,242],dark=matchMedia('(prefers-color-scheme: dark)').matches&&document.documentElement.dataset.theme!='light'||document.documentElement.dataset.theme=='dark';
+  const A=dark?[233,239,233]:ink,Bg=dark?[13,28,36]:bg,P=[214,18,126];
+  const id=ix.createImageData(N,N),od=ox.createImageData(N,N),k=K[ker];
+  for(let y=0;y<N;y++)for(let x=0;x<N;x++){const v=img[y*N+x],o=(y*N+x)*4;for(let c=0;c<3;c++)id.data[o+c]=Bg[c]+(A[c]-Bg[c])*v;id.data[o+3]=255;
+   let s=0;for(let j=-1;j<=1;j++)for(let i=-1;i<=1;i++){const yy=y+j,xx=x+i;if(yy>=0&&yy<N&&xx>=0&&xx<N)s+=img[yy*N+xx]*k[(j+1)*3+i+1]}
+   const m=Math.max(-1,Math.min(1,s)),T=m>=0?A:P,a=Math.abs(m);for(let c=0;c<3;c++)od.data[o+c]=Bg[c]+(T[c]-Bg[c])*a;od.data[o+3]=255}
+  ix.putImageData(id,0,0);ox.putImageData(od,0,0);
+  kEl.innerHTML=k.map(v=>`<span class="${v<0?'neg':''}">${Number.isInteger(v)?v:v.toFixed(2).replace(/^0/,'')}</span>`).join('')};
+ const paint=(e)=>{const b=inC.getBoundingClientRect(),gx=(e.clientX-b.left)/b.width*N,gy=(e.clientY-b.top)/b.height*N;
+  for(let y=Math.floor(gy-2);y<=gy+2;y++)for(let x=Math.floor(gx-2);x<=gx+2;x++){if(x<0||y<0||x>=N||y>=N)continue;const d=Math.hypot(x+.5-gx,y+.5-gy),v=Math.max(0,1-d/1.8);img[y*N+x]=Math.min(1,img[y*N+x]+v)}render()};
+ let down=false;inC.addEventListener('pointerdown',e=>{down=true;inC.setPointerCapture(e.pointerId);paint(e)});inC.addEventListener('pointermove',e=>{if(down)paint(e)});addEventListener('pointerup',()=>down=false);
+ kS.addEventListener('click',e=>{const b=e.target.closest('.mini');if(!b)return;ker=b.dataset.k;[...kS.children].forEach(c=>c.setAttribute('aria-pressed',c==b));render()});
+ const seven=()=>{img.fill(0);const line=(x0,y0,x1,y1)=>{for(let t=0;t<=1;t+=.01){const x=x0+(x1-x0)*t,y=y0+(y1-y0)*t;for(let j=-1;j<=1;j++)for(let i=-1;i<=1;i++){const X=Math.round(x+i),Y=Math.round(y+j);if(X>=0&&Y>=0&&X<N&&Y<N)img[Y*N+X]=Math.max(img[Y*N+X],1-.35*(Math.abs(i)+Math.abs(j)))}}};line(7,6,21,6);line(21,6,12,23);line(11,14,18,14);render()};
+ document.getElementById('cvClr').addEventListener('click',()=>{img.fill(0);render()});
+ document.getElementById('cvDemo').addEventListener('click',seven);
+ matchMedia('(prefers-color-scheme: dark)').addEventListener('change',render);
+ seven();}
 /* live-site extras: CV download, GitHub activity */
 {const live=/github\.io$/.test(location.hostname);if(live){document.body.classList.add('live');
  fetch('https://api.github.com/users/MoustafaAliAshour/repos?sort=pushed&per_page=7').then(r=>r.ok?r.json():[]).then(rs=>{

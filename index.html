@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Moustafa Ashour Portfolio</title>
-<meta name="claude:search" content="A personal portfolio website for an AI and machine learning engineering student. Two featured case studies on Arabic speech recognition and a voice finance app, five selected projects in computer vision, NLP and machine learning, two full-stack apps, and the fields worked in. A playground has a LoRA parameter calculator, a word error rate calculator with word alignment, a K-Means clustering canvas and a convolution filter demo. Projects open in detail dialogs and the speech results chart has tabs for methods, cost and fairness by gender, age and dialect. Opens with three small demo cards showing speech, SMS and image models at work; also called a developer portfolio or personal site.">
+<meta name="claude:search" content="A personal portfolio website for an AI and machine learning engineering student. Two featured case studies on Arabic speech recognition and a voice finance app, five selected projects in computer vision, NLP and machine learning, two full-stack apps, and the fields worked in. A playground has a LoRA parameter calculator, a word error rate calculator with word alignment, a K-Means clustering canvas, a convolution filter demo, a neural network trained in the browser, a live microphone spectrogram, a BPE tokenizer and a precision-recall threshold explorer. Projects open in detail dialogs and the speech results chart has tabs for methods, cost and fairness by gender, age and dialect. Opens with three small demo cards showing speech, SMS and image models at work; also called a developer portfolio or personal site.">
 <meta name="description" content="Moustafa Ashour, AI and machine learning engineer: Arabic speech recognition, NLP, computer vision, deep learning and full-stack apps.">
 <meta name="theme-color" content="#bfe3ee">
 <link rel="canonical" href="https://moustafaaliashour.github.io/">
@@ -88,6 +88,20 @@ input[type=range]{width:100%;height:44px;accent-color:var(--mag);margin:0}
 .kern span.neg{background:color-mix(in srgb,var(--mag) 25%,transparent)}
 .cap2{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px;font-size:13px;color:var(--mute);text-align:center}
 @media(max-width:520px){.kern{grid-template-columns:repeat(3,2.1em)}.kern span{height:2.1em;font-size:12px}}
+.sel{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:14px;font-weight:700}
+.sel select{min-height:44px;padding:0 10px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:600 15px Overpass,sans-serif}
+.spec{aspect-ratio:2/1}
+.toks{display:flex;flex-wrap:wrap;gap:4px;padding:12px;border-radius:8px;background:var(--bg);min-height:56px;font-size:15px}
+.toks span{padding:2px 6px;border-radius:4px;white-space:pre}
+.merges{display:flex;flex-wrap:wrap;gap:6px;font-size:13px;color:var(--mute);margin:0;max-height:5.6em;overflow:auto}
+.merges b{color:var(--ink);font-weight:700;background:var(--bg);border-radius:4px;padding:1px 6px;white-space:pre}
+.cm{display:grid;grid-template-columns:auto repeat(2,minmax(0,1fr));gap:4px;font-size:14px;text-align:center}
+.cm div{padding:10px 6px;border-radius:6px;background:var(--bg);font-variant-numeric:tabular-nums}
+.cm .h{background:transparent;color:var(--mute);font-size:13px;padding:4px}
+.cm b{display:block;font-size:20px}
+.cm .ok{background:color-mix(in srgb,var(--sea) 70%,transparent)}
+.cm .bad{background:color-mix(in srgb,var(--mag) 22%,transparent)}
+.hist{aspect-ratio:5/2;cursor:ew-resize}
 #prog{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--mag);z-index:6}
 nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;align-items:center;gap:22px;padding:8px max(5vw,16px)}
@@ -436,6 +450,46 @@ dialog li{margin-bottom:8px}
       <div class="btns"><button type="button" id="cvClr">Clear</button><button type="button" id="cvDemo">Draw a 7</button></div>
     </article>
   </div>
+  <h3 class="sub">More experiments</h3>
+  <p style="margin-bottom:22px">A neural network that trains in front of you, your own voice as a spectrogram, the tokenizer idea behind LLMs, and the trade-off behind every classifier.</p>
+  <div class="lab">
+    <article class="tool" aria-labelledby="nnT">
+      <h3 id="nnT">Train a neural network</h3>
+      <p>A two-hidden-layer network learns to separate the dots, trained with backpropagation and Adam right here. Colours show what it predicts for every point of the plane.</p>
+      <div class="cv" id="nnBox" style="aspect-ratio:1"><canvas id="nn" aria-label="Decision boundary of the network"></canvas></div>
+      <div class="sel"><label for="nnD">Data</label><select id="nnD"><option>Circles</option><option>XOR</option><option>Spiral</option><option>Two blobs</option></select>
+        <label for="nnLr">Learning rate</label><select id="nnLr"><option value="0.003">0.003</option><option value="0.01" selected>0.01</option><option value="0.03">0.03</option><option value="0.1">0.1</option></select></div>
+      <div class="ctl"><label for="nnH">Neurons per layer <output id="nnHO">8</output></label><input type="range" id="nnH" min="1" max="16" value="8"></div>
+      <div class="btns"><button class="p" type="button" id="nnGo">Train</button><button type="button" id="nnRe">Reset weights</button></div>
+      <p class="stat" id="nnS" aria-live="polite"></p>
+    </article>
+    <article class="tool" aria-labelledby="spT">
+      <h3 id="spT">See your voice</h3>
+      <p>A spectrogram is what speech models like XLS-R and Whisper actually look at: time left to right, pitch bottom to top, loudness as colour. Speak, or play an audio file.</p>
+      <div class="cv spec" id="spBox"><canvas id="sp" aria-label="Live spectrogram"></canvas></div>
+      <div class="btns"><button class="p" type="button" id="spMic">Use microphone</button><label class="mini" style="display:inline-flex;align-items:center;min-height:44px;border-width:2px;border-radius:8px;padding:0 16px;font-size:14px" for="spFile">Play an audio file</label><input type="file" id="spFile" accept="audio/*" hidden><button type="button" id="spStop">Stop</button></div>
+      <p class="stat" id="spS" aria-live="polite">Audio never leaves your browser.</p>
+    </article>
+    <article class="tool" aria-labelledby="bpT">
+      <h3 id="bpT">How LLMs split text: BPE</h3>
+      <p>Byte-pair encoding starts from single characters and keeps merging the most frequent neighbouring pair into a new token. Edit the text or move the slider.</p>
+      <div class="samples" id="bpS"></div>
+      <textarea class="ta" id="bpX" rows="3" dir="auto" spellcheck="false"></textarea>
+      <div class="ctl"><label for="bpK">Merges learned <output id="bpKO">10</output></label><input type="range" id="bpK" min="0" max="40" value="10"></div>
+      <div class="toks" id="bpO" dir="auto"></div>
+      <div class="kpis" id="bpN"></div>
+      <p class="merges" id="bpM"></p>
+    </article>
+    <article class="tool" aria-labelledby="thT">
+      <h3 id="thT">Precision or recall? Pick a threshold</h3>
+      <p>A classifier gives each case a score. Drag across the chart to move the threshold and watch the confusion matrix trade false alarms for misses.</p>
+      <div class="cv hist" id="thBox"><canvas id="th" aria-label="Score distributions with threshold"></canvas></div>
+      <div class="ctl"><label for="thT2">Threshold <output id="thO">0.50</output></label><input type="range" id="thT2" min="0" max="1" step="0.01" value="0.5"></div>
+      <div class="ctl"><label for="thSep">How well the model separates classes <output id="thSepO">medium</output></label><input type="range" id="thSep" min="0" max="2" step="1" value="1"></div>
+      <div class="cm" id="thCM"></div>
+      <div class="kpis" id="thK"></div>
+    </article>
+  </div>
 </div></section>
 
 <section class="band" id="projects"><div class="wrap">
@@ -714,6 +768,95 @@ const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
  document.getElementById('cvDemo').addEventListener('click',seven);
  matchMedia('(prefers-color-scheme: dark)').addEventListener('change',render);
  seven();}
+const isDark=()=>{const t=document.documentElement.dataset.theme;return t=='dark'||(t!='light'&&matchMedia('(prefers-color-scheme: dark)').matches)};
+const PAL=()=>isDark()?{bg:[13,28,36],ink:[233,239,233],a:[255,95,174],b:[224,150,95]}:{bg:[251,251,242],ink:[19,36,46],a:[214,18,126],b:[61,126,166]};
+const rgb=(c,al=1)=>`rgba(${c[0]},${c[1]},${c[2]},${al})`;
+const fit=(box,cv)=>{const W=box.clientWidth,H=box.clientHeight,dp=devicePixelRatio||1;if(cv.width!=Math.round(W*dp)||cv.height!=Math.round(H*dp)){cv.width=Math.round(W*dp);cv.height=Math.round(H*dp)}const x=cv.getContext('2d');x.setTransform(dp,0,0,dp,0,0);return [x,W,H]};
+/* Neural network */
+{const box=document.getElementById('nnBox'),cv=document.getElementById('nn'),dS=document.getElementById('nnD'),lrS=document.getElementById('nnLr'),hS=document.getElementById('nnH'),hO=document.getElementById('nnHO'),go=document.getElementById('nnGo'),st=document.getElementById('nnS');
+ let seed=3;const R=()=>(seed=seed*16807%2147483647)/2147483647,G=()=>{let u=0;for(let i=0;i<6;i++)u+=R();return (u-3)*0.7};
+ let X=[],Y=[],H=8,P,M,V,t=0,ep=0,run=false,loss=0;
+ const data=()=>{X=[];Y=[];const n=200,k=dS.value;for(let i=0;i<n;i++){let x,y,c;
+   if(k=='Circles'){c=i%2;const r=c?.75+R()*.2:R()*.45,a=R()*6.283;x=r*Math.cos(a);y=r*Math.sin(a)}
+   else if(k=='XOR'){x=R()*2-1;y=R()*2-1;c=x*y>0?1:0;x+=Math.sign(x)*.05;y+=Math.sign(y)*.05}
+   else if(k=='Spiral'){c=i%2;const r=(i>>1)/(n/2)*.9+.05,a=(i>>1)/(n/2)*3.5*Math.PI+c*Math.PI;x=r*Math.cos(a)+G()*.04;y=r*Math.sin(a)+G()*.04}
+   else{c=i%2;x=(c?.45:-.45)+G()*.35;y=(c?.35:-.35)+G()*.35}
+   X.push([x,y]);Y.push(c)}};
+ const init=()=>{H=+hS.value;const n=H*2+H+H*H+H+H+1;P=new Float32Array(n);M=new Float32Array(n);V=new Float32Array(n);
+   for(let i=0;i<n;i++)P[i]=G()*Math.sqrt(2/(H+2));t=0;ep=0};
+ const fwd=(x,y,keep)=>{const o1=0,b1=H*2,o2=b1+H,b2=o2+H*H,o3=b2+H,b3=o3+H,a1=new Float32Array(H),a2=new Float32Array(H);
+   for(let h=0;h<H;h++)a1[h]=Math.tanh(P[o1+h*2]*x+P[o1+h*2+1]*y+P[b1+h]);
+   for(let h=0;h<H;h++){let z=P[b2+h];for(let g=0;g<H;g++)z+=P[o2+h*H+g]*a1[g];a2[h]=Math.tanh(z)}
+   let z=P[b3];for(let h=0;h<H;h++)z+=P[o3+h]*a2[h];const p=1/(1+Math.exp(-z));return keep?[p,a1,a2]:p};
+ const train=steps=>{const lr=+lrS.value,n=P.length,o2=H*2+H,b2=o2+H*H,o3=b2+H,b3=o3+H;
+   for(let s=0;s<steps;s++){const g=new Float32Array(n);loss=0;
+    for(let i=0;i<X.length;i++){const [x,y]=X[i],[p,a1,a2]=fwd(x,y,true),c=Y[i];loss-=c?Math.log(p+1e-9):Math.log(1-p+1e-9);const dz=p-c;
+     g[b3]+=dz;const d2=new Float32Array(H);for(let h=0;h<H;h++){g[o3+h]+=dz*a2[h];d2[h]=dz*P[o3+h]*(1-a2[h]*a2[h])}
+     const d1=new Float32Array(H);for(let h=0;h<H;h++){g[b2+h]+=d2[h];for(let q=0;q<H;q++){g[o2+h*H+q]+=d2[h]*a1[q];d1[q]+=d2[h]*P[o2+h*H+q]}}
+     for(let q=0;q<H;q++){const d=d1[q]*(1-a1[q]*a1[q]);g[q*2]+=d*x;g[q*2+1]+=d*y;g[H*2+q]+=d}}
+    t++;ep++;const N=X.length;loss/=N;for(let k=0;k<n;k++){const gk=g[k]/N;M[k]=.9*M[k]+.1*gk;V[k]=.999*V[k]+.001*gk*gk;P[k]-=lr*(M[k]/(1-.9**t))/(Math.sqrt(V[k]/(1-.999**t))+1e-8)}}};
+ const acc=()=>X.reduce((a,[x,y],i)=>a+((fwd(x,y)>.5)==Y[i]?1:0),0)/X.length;
+ const draw=()=>{const [c,W,Hh]=fit(box,cv);if(!W)return;const pl=PAL(),G2=Math.max(24,Math.round(W/8)),cw=W/G2,ch=Hh/G2;
+   for(let j=0;j<G2;j++)for(let i=0;i<G2;i++){const x=(i+.5)/G2*2.4-1.2,y=1.2-(j+.5)/G2*2.4,p=fwd(x,y),m=p>.5?pl.a:pl.b,al=Math.abs(p-.5)*1.1;c.fillStyle=rgb(m,al*.55);c.clearRect(i*cw,j*ch,cw+1,ch+1);c.fillRect(i*cw,j*ch,cw+1,ch+1)}
+   X.forEach(([x,y],i)=>{c.beginPath();c.arc((x+1.2)/2.4*W,(1.2-y)/2.4*Hh,4,0,7);c.fillStyle=rgb(Y[i]?pl.a:pl.b);c.fill();c.lineWidth=1.2;c.strokeStyle=rgb(pl.bg);c.stroke()});
+   st.textContent=`Epoch ${ep} · loss ${loss.toFixed(3)} · accuracy ${(acc()*100).toFixed(0)}% · ${P.length} weights`};
+ const loop=()=>{if(!run)return;train(RM?20:6);draw();if(ep>4000||loss<0.01){run=false;go.textContent='Train';return}requestAnimationFrame(loop)};
+ go.addEventListener('click',()=>{run=!run;go.textContent=run?'Pause':'Train';if(run)loop()});
+ document.getElementById('nnRe').addEventListener('click',()=>{init();loss=0;draw()});
+ dS.addEventListener('change',()=>{data();init();draw()});hS.addEventListener('input',()=>{hO.textContent=hS.value;init();draw()});
+ new ResizeObserver(draw).observe(box);data();init();draw();}
+/* Spectrogram */
+{const box=document.getElementById('spBox'),cv=document.getElementById('sp'),st=document.getElementById('spS'),fileI=document.getElementById('spFile');
+ let ac=null,an=null,src=null,stream=null,raf=0,buf;
+ const cmap=v=>{const p=PAL();const s=[p.bg,[168,85,27],p.a,[255,236,180]];const t=Math.min(.999,v)*3,i=Math.floor(t),f=t-i;return s[i].map((c,k)=>Math.round(c+(s[i+1][k]-c)*f))};
+ const blank=()=>{const [c,W,H]=fit(box,cv);c.fillStyle=rgb(PAL().bg);c.fillRect(0,0,W,H);c.fillStyle=rgb(PAL().ink,.55);c.font='600 14px Overpass,sans-serif';c.textAlign='center';c.fillText('Press "Use microphone" and say something',W/2,H/2)};
+ const stop=()=>{cancelAnimationFrame(raf);if(src){try{src.stop&&src.stop()}catch(_){}src.disconnect()}src=null;if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}};
+ const start=node=>{if(!an){an=ac.createAnalyser();an.fftSize=1024;an.smoothingTimeConstant=.2;buf=new Uint8Array(an.frequencyBinCount)}node.connect(an);
+   const [c0,W0,H0]=fit(box,cv);c0.fillStyle=rgb(PAL().bg);c0.fillRect(0,0,W0,H0);
+   const tick=()=>{const dp=devicePixelRatio||1,c=cv.getContext('2d'),W=cv.width,H=cv.height,w=Math.max(2,Math.round(2*dp));an.getByteFrequencyData(buf);
+     c.setTransform(1,0,0,1,0,0);c.drawImage(cv,-w,0);const bins=Math.floor(buf.length*.45);
+     for(let y=0;y<H;y++){const b=Math.floor((1-y/H)**1.6*bins),v=buf[b]/255,[r,g,bl]=cmap(v);c.fillStyle=`rgb(${r},${g},${bl})`;c.fillRect(W-w,y,w,1)}
+     raf=requestAnimationFrame(tick)};tick()};
+ const ctx=()=>{ac=ac||new (window.AudioContext||window.webkitAudioContext)();return ac.resume()};
+ document.getElementById('spMic').addEventListener('click',async()=>{stop();try{await ctx();stream=await navigator.mediaDevices.getUserMedia({audio:true});src=ac.createMediaStreamSource(stream);start(src);st.textContent='Listening. Try a vowel, then a whistle, then "s". Audio never leaves your browser.'}catch(e){st.textContent='Microphone not available here. Play an audio file instead.'}});
+ fileI.addEventListener('change',async()=>{const f=fileI.files[0];if(!f)return;stop();try{await ctx();const ab=await ac.decodeAudioData(await f.arrayBuffer());src=ac.createBufferSource();src.buffer=ab;start(src);an.connect(ac.destination);src.start();src.onended=()=>{cancelAnimationFrame(raf);an.disconnect()};st.textContent='Playing '+f.name+'.'}catch(e){st.textContent='Could not read that file. Try an MP3 or WAV.'}fileI.value=''});
+ document.getElementById('spStop').addEventListener('click',()=>{stop();if(an)try{an.disconnect()}catch(_){};st.textContent='Stopped. Audio never leaves your browser.'});
+ new ResizeObserver(()=>{if(!src)blank()}).observe(box);}
+/* BPE */
+{const X=document.getElementById('bpX'),K=document.getElementById('bpK'),KO=document.getElementById('bpKO'),O=document.getElementById('bpO'),Nn=document.getElementById('bpN'),Mm=document.getElementById('bpM'),SS=document.getElementById('bpS');
+ const EX=[['English','the lowest newer lower newest widest wider low new the lower the newest'],['Arabic','الكتاب الكاتب المكتبة الكتب كتب يكتب الكاتبة المكتوب كتابة'],['Code','def train(model): model.train() for batch in loader: loss = model(batch)']];
+ SS.innerHTML=EX.map((e,i)=>`<button class="mini" type="button" data-i="${i}" aria-pressed="${i==0}">${e[0]}</button>`).join('');
+ const hue=s=>{let h=0;for(const ch of s)h=h*31+ch.codePointAt(0)|0;return Math.abs(h)%360};
+ const run=()=>{const k=+K.value;KO.textContent=k;const words=X.value.trim().split(/\s+/).filter(Boolean);
+  let seqs=words.map(w=>['▁',...w]);const merges=[];
+  for(let m=0;m<k;m++){const cnt=new Map();seqs.forEach(sq=>{for(let i=0;i<sq.length-1;i++){const p=sq[i]+'\u0000'+sq[i+1];cnt.set(p,(cnt.get(p)||0)+1)}});
+   let best=null,bc=1;cnt.forEach((v,p)=>{if(v>bc){bc=v;best=p}});if(!best)break;const [a,b]=best.split('\u0000');merges.push([a,b,bc]);
+   seqs=seqs.map(sq=>{const o=[];for(let i=0;i<sq.length;i++){if(i<sq.length-1&&sq[i]==a&&sq[i+1]==b){o.push(a+b);i++}else o.push(sq[i])}return o})}
+  const toks=seqs.flat(),chars=words.reduce((n,w)=>n+[...w].length+1,0);
+  O.innerHTML=toks.map(t=>`<span style="background:hsl(${hue(t)} 70% ${isDark()?'30%':'85%'})">${esc(t)}</span>`).join('');
+  Nn.innerHTML=`<div><b>${chars}</b><span>characters</span></div><div><b>${toks.length}</b><span>tokens</span></div><div><b>${new Set(toks).size}</b><span>vocabulary used</span></div>`;
+  Mm.innerHTML=merges.length?merges.slice(-12).map(([a,b,c])=>`<b>${esc(a)} + ${esc(b)}</b>`).join(' ')+(merges.length<k?' · no pair repeats any more':''):'No merges yet: every character is its own token.'};
+ SS.addEventListener('click',e=>{const b=e.target.closest('.mini');if(!b)return;X.value=EX[b.dataset.i][1];[...SS.children].forEach(c=>c.setAttribute('aria-pressed',c==b));run()});
+ let tm;X.addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(run,150)});K.addEventListener('input',run);
+ X.value=EX[0][1];run();}
+/* Threshold */
+{const box=document.getElementById('thBox'),cv=document.getElementById('th'),T=document.getElementById('thT2'),TO=document.getElementById('thO'),Sp=document.getElementById('thSep'),SO=document.getElementById('thSepO'),CM=document.getElementById('thCM'),K=document.getElementById('thK');
+ let neg=[],pos=[];
+ const gen=()=>{let seed=9;const R=()=>(seed=seed*16807%2147483647)/2147483647,G=()=>{let u=0;for(let i=0;i<6;i++)u+=R();return (u-3)/Math.sqrt(.5)};
+   const gap=[.12,.2,.3][+Sp.value],sd=[.17,.14,.1][+Sp.value],cl=v=>Math.min(.999,Math.max(.001,v));
+   neg=Array.from({length:600},()=>cl(.5-gap+G()*sd));pos=Array.from({length:400},()=>cl(.5+gap+G()*sd));SO.textContent=['weak','medium','strong'][+Sp.value]};
+ const draw=()=>{const th=+T.value;TO.textContent=th.toFixed(2);const [c,W,H]=fit(box,cv);if(!W)return;const pl=PAL(),B=40,bw=W/B,hn=new Array(B).fill(0),hp=new Array(B).fill(0);
+   neg.forEach(v=>hn[Math.floor(v*B)]++);pos.forEach(v=>hp[Math.floor(v*B)]++);const mx=Math.max(...hn,...hp),sc=(H-22)/mx;
+   c.clearRect(0,0,W,H);for(let i=0;i<B;i++){c.fillStyle=rgb(pl.b,.55);c.fillRect(i*bw+1,H-18-hn[i]*sc,bw-2,hn[i]*sc);c.fillStyle=rgb(pl.a,.55);c.fillRect(i*bw+1,H-18-hp[i]*sc,bw-2,hp[i]*sc)}
+   c.fillStyle=rgb(pl.ink,.7);c.font='600 12px Overpass,sans-serif';c.textAlign='left';c.fillText('score 0',2,H-4);c.textAlign='right';c.fillText('1',W-2,H-4);
+   c.strokeStyle=rgb(pl.ink);c.lineWidth=2.5;c.beginPath();c.moveTo(th*W,0);c.lineTo(th*W,H-16);c.stroke();
+   c.textAlign=th>.8?'right':'left';c.fillStyle=rgb(pl.ink);c.fillText('predict positive →',th*W+(th>.8?-6:6),14);
+   const tp=pos.filter(v=>v>=th).length,fn=pos.length-tp,fp=neg.filter(v=>v>=th).length,tn=neg.length-fp,pr=tp/Math.max(1,tp+fp),re=tp/pos.length,f1=2*pr*re/Math.max(1e-9,pr+re);
+   CM.innerHTML=`<div class="h"></div><div class="h">predicted positive</div><div class="h">predicted negative</div><div class="h">actually positive</div><div class="ok"><b>${tp}</b>true positive</div><div class="bad"><b>${fn}</b>missed</div><div class="h">actually negative</div><div class="bad"><b>${fp}</b>false alarm</div><div class="ok"><b>${tn}</b>true negative</div>`;
+   K.innerHTML=`<div><b>${(pr*100).toFixed(0)}%</b><span>precision</span></div><div><b>${(re*100).toFixed(0)}%</b><span>recall</span></div><div><b>${f1.toFixed(2)}</b><span>F1 score</span></div>`};
+ let drag=false;const mv=e=>{const b=box.getBoundingClientRect();T.value=Math.min(1,Math.max(0,(e.clientX-b.left)/b.width)).toFixed(2);draw()};
+ box.addEventListener('pointerdown',e=>{drag=true;box.setPointerCapture(e.pointerId);mv(e)});box.addEventListener('pointermove',e=>{if(drag)mv(e)});box.addEventListener('pointerup',()=>drag=false);
+ T.addEventListener('input',draw);Sp.addEventListener('input',()=>{gen();draw()});new ResizeObserver(draw).observe(box);gen();draw();}
 /* live-site extras: CV download, GitHub activity */
 {const live=/github\.io$/.test(location.hostname);if(live){document.body.classList.add('live');
  fetch('https://api.github.com/users/MoustafaAliAshour/repos?sort=pushed&per_page=7').then(r=>r.ok?r.json():[]).then(rs=>{

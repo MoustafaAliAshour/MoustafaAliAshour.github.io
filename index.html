@@ -761,8 +761,8 @@ const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
   ops.reverse();
   A.innerHTML=ops.map(o=>o[0]=='s'?`<span class="s"><small>${esc(o[2])}</small>${esc(o[1])}</span>`:`<span class="${o[0]}">${esc(o[1])}</span>`).join('');
   const w=(S+De+I)/n*100;
-  K.innerHTML=`<div><b>${w.toFixed(1)}%</b><span>WER, ${n} reference words</span></div><div><b>${S} · ${De} · ${I}</b><span>subs · dels · ins</span></div><div><b>${(100-w).toFixed(1)}%</b><span>word accuracy</span></div>`;
-  N.textContent=nm.checked?'Normalised: '+r.join(' ')+'  →  '+h.join(' '):'Raw text: diacritics and letter forms count as errors.'};
+  K.innerHTML=`<div><b>${w.toFixed(1)}%</b><span>WER, ${n} reference words</span></div><div><b>${S} / ${De} / ${I}</b><span>subs / dels / ins</span></div><div><b>${n-S-De} of ${n}</b><span>reference words correct</span></div>`;
+  N.innerHTML=nm.checked?`After normalising<br>Reference: <bdi>${esc(r.join(' '))}</bdi><br>Output: <bdi>${esc(h.join(' '))}</bdi>`:'Raw text: diacritics and letter forms count as errors.'};
  SS.addEventListener('click',e=>{const b=e.target.closest('.mini');if(!b)return;const x=EX[b.dataset.i];ref.value=x[1];hyp.value=x[2];[...SS.children].forEach(c=>c.setAttribute('aria-pressed',c==b));run()});
  let tm;[ref,hyp].forEach(t=>t.addEventListener('input',()=>{[...SS.children].forEach(c=>c.setAttribute('aria-pressed','false'));clearTimeout(tm);tm=setTimeout(run,120)}));nm.addEventListener('change',run);
  ref.value=EX[0][1];hyp.value=EX[0][2];run();}

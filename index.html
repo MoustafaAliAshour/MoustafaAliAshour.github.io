@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Moustafa Ashour Portfolio</title>
-<meta name="claude:search" content="A personal portfolio website for an AI and machine learning engineering student. Two featured case studies on Arabic speech recognition and a voice finance app, five selected projects in computer vision, NLP and machine learning, two full-stack apps, and the fields worked in. A playground has a LoRA parameter calculator, a word error rate calculator with word alignment, a K-Means clustering canvas, a convolution filter demo, a neural network trained in the browser, a live microphone spectrogram, a BPE tokenizer and a precision-recall threshold explorer. Projects open in detail dialogs and the speech results chart has tabs for methods, cost and fairness by gender, age and dialect. Has a command menu (Ctrl K), a light and dark theme switch and a tabbed playground. Opens with three small demo cards showing speech, SMS and image models at work; also called a developer portfolio or personal site.">
+<meta name="claude:search" content="A personal portfolio website for an AI and machine learning engineering student, opening on an animated 3D landscape of a voice spectrogram and three demo cards for speech, SMS and image models; cards tilt in 3D under the pointer. A tabbed playground of ten in-browser experiments includes a rotatable 3D gradient descent surface, a 3D word vector analogy space, a LoRA calculator, word error rate alignment, K-Means, convolution, a neural network, a spectrogram with a built-in sample voice, a BPE tokenizer and a precision-recall explorer. Also called a developer portfolio or personal site.">
 <meta name="description" content="Moustafa Ashour, AI and machine learning engineer: Arabic speech recognition, NLP, computer vision, deep learning and full-stack apps.">
 <meta name="theme-color" content="#bfe3ee">
 <link rel="canonical" href="https://moustafaaliashour.github.io/">
@@ -303,6 +303,28 @@ dialog li{margin-bottom:8px}
 @media(max-width:900px){.top,.case,.apps{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:700px){nav b{display:none}}
 @media(max-width:600px){.demos{grid-template-columns:minmax(0,1fr)}.demo:last-child{grid-column:auto}.grid,.fields{grid-template-columns:minmax(0,1fr)}.card:last-child:nth-child(odd){grid-column:auto}.tl article{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:6.8em minmax(0,1fr) 3.6em;font-size:14px}}
+/* 3D: hero landscape, tilting cards, 3D playground canvases */
+header.band{position:relative;overflow:hidden}
+header.band>.wrap{position:relative;z-index:1}
+#h3d{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;-webkit-mask-image:linear-gradient(100deg,transparent 18%,#000 58%);mask-image:linear-gradient(100deg,transparent 18%,#000 58%)}
+@media(max-width:900px){#h3d{opacity:.6;-webkit-mask-image:linear-gradient(transparent,#000 30%,#000 60%,transparent);mask-image:linear-gradient(transparent,#000 30%,#000 60%,transparent)}}
+.facts{background:color-mix(in srgb,var(--sea) 80%,transparent);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);border-radius:10px;padding:0 14px 4px}
+.demo,.card,.app{transform-style:preserve-3d}
+.demo .in,.demo .out{transform:translateZ(22px)}
+.demo::after,.app::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .25s;background:radial-gradient(320px circle at var(--cx,50%) var(--cy,50%),color-mix(in srgb,#fff 22%,transparent),transparent 65%)}
+.demo:hover::after,.app:hover::after{opacity:1}
+.demo,.app{position:relative}
+.cv.c3{aspect-ratio:1;touch-action:pan-y;cursor:grab}
+.cv.c3:active{cursor:grabbing}
+.cv.c3:focus-visible{outline:3px solid var(--mag);outline-offset:2px}
+.demo footer{background:none;color:inherit}
+.how{font-size:13px;color:var(--mute);margin:-6px 0 0}
+.sel select{max-width:100%}
+/* older browsers without light-dark(): same palette, set the long way */
+@supports not (color:light-dark(#000,#fff)){
+:root{--bg:#fbfbf2;--ink:#13242e;--sea:#bfe3ee;--brown:#a8551b;--mag:#d6127e;--mute:#4d5d66;--line:#d9d8c8;--card:#fff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0d1c24;--ink:#e9efe9;--sea:#123341;--brown:#e0965f;--mag:#ff5fae;--mute:#a7b6bb;--line:#25404c;--card:#112631}}
+:root[data-theme=dark]{--bg:#0d1c24;--ink:#e9efe9;--sea:#123341;--brown:#e0965f;--mag:#ff5fae;--mute:#a7b6bb;--line:#25404c;--card:#112631}}
 </style>
 </head>
 <body>
@@ -315,7 +337,7 @@ dialog li{margin-bottom:8px}
 </div></nav>
 <div id="spot" aria-hidden="true"></div>
 
-<header class="band sea"><div class="wrap">
+<header class="band sea"><canvas id="h3d" aria-hidden="true"></canvas><div class="wrap">
   <div class="top">
     <div>
       <p class="now"><i aria-hidden="true"></i>Open to AI/ML internships · Alexandria, <time id="clock"></time></p>
@@ -442,7 +464,7 @@ dialog li{margin-bottom:8px}
 
 <section class="band sea" id="lab"><div class="wrap">
   <h2>Playground</h2>
-  <p style="margin-top:-12px;margin-bottom:18px">Eight small experiments, all running in your browser. The first two come from my speech project.</p>
+  <p style="margin-top:-12px;margin-bottom:18px">Ten small experiments, two of them in 3D, all running in your browser. Each one starts with sample data, so you can try it straight away: no sign-in, no download, no microphone needed.</p>
   <div class="ptabs" role="tablist" aria-label="Playground experiments" id="ptabs"></div>
   <div class="lab" role="tabpanel" data-t="From my research" data-n="LoRA · WER">
     <article class="tool" aria-labelledby="loraT">
@@ -469,6 +491,28 @@ dialog li{margin-bottom:8px}
       <div class="legend"><span><i style="background:var(--mag)"></i>substituted</span><span><i style="background:var(--line)"></i>deleted</span><span><i style="border:1.5px dashed var(--brown)"></i>inserted</span></div>
       <div class="kpis" id="werK"></div>
       <p class="normo" id="werN"></p>
+    </article>
+  </div>
+  <div class="lab" role="tabpanel" data-t="3D" data-n="Gradient descent · Word vectors">
+    <article class="tool" aria-labelledby="gdT">
+      <h3 id="gdT">Gradient descent on a 3D loss surface</h3>
+      <p>Three optimisers start from the same point and roll downhill. Plain gradient descent creeps, momentum overshoots, Adam adapts its step to each direction.</p>
+      <div class="cv c3" id="gdBox" tabindex="0" aria-label="3D loss surface. Arrow keys turn it, Enter runs again."><canvas id="gd"></canvas></div>
+      <p class="how">Drag to turn the surface. Click or tap it to drop a new starting point.</p>
+      <div class="sel"><label for="gdS">Surface</label><select id="gdS"><option>Two valleys</option><option>Ravine</option><option>Saddle</option><option>Bowl</option></select>
+        <label for="gdLr">Learning rate</label><select id="gdLr"><option>0.01</option><option selected>0.03</option><option>0.1</option><option>0.3</option></select></div>
+      <div class="btns"><button class="p" type="button" id="gdGo">Run again</button><button type="button" id="gdRnd">Random start</button></div>
+      <div class="legend" id="gdL" aria-live="polite"></div>
+    </article>
+    <article class="tool" aria-labelledby="emT">
+      <h3 id="emT">Word vectors: king − man + woman</h3>
+      <p>Embeddings place words so that directions carry meaning. The arrow from A to B is copied onto C, and the nearest word to where it lands is the answer.</p>
+      <div class="cv c3" id="emBox" tabindex="0" aria-label="3D word embedding space. Arrow keys turn it."><canvas id="em"></canvas></div>
+      <p class="how">Drag to turn the space. Click or tap a word to use it as C.</p>
+      <div class="samples" id="emP"></div>
+      <div class="sel"><label for="emA">A</label><select id="emA"></select><label for="emB">is to</label><select id="emB"></select><label for="emC">as</label><select id="emC"></select></div>
+      <p class="match" id="emR" aria-live="polite"></p>
+      <p class="normo">A toy space built by hand in 3 dimensions so you can see it; real word2vec or LLM embeddings have 300 to 4,096.</p>
     </article>
   </div>
   <div class="lab" role="tabpanel" data-t="Machine learning &amp; vision" data-n="K-Means · CNN">
@@ -502,9 +546,9 @@ dialog li{margin-bottom:8px}
     </article>
     <article class="tool" aria-labelledby="spT">
       <h3 id="spT">See your voice</h3>
-      <p>A spectrogram is what speech models like XLS-R and Whisper actually look at: time left to right, pitch bottom to top, loudness as colour. Speak, or play an audio file.</p>
+      <p>A spectrogram is what speech models like XLS-R and Whisper actually look at: time left to right, pitch bottom to top, loudness as colour. Play the built-in sample, speak, or open an audio file.</p>
       <div class="cv spec" id="spBox"><canvas id="sp" aria-label="Live spectrogram"></canvas></div>
-      <div class="btns"><button class="p" type="button" id="spMic">Use microphone</button><label class="mini" style="display:inline-flex;align-items:center;min-height:44px;border-width:2px;border-radius:8px;padding:0 16px;font-size:14px" for="spFile">Play an audio file</label><input type="file" id="spFile" accept="audio/*" hidden><button type="button" id="spStop">Stop</button></div>
+      <div class="btns"><button class="p" type="button" id="spDemo">Play a sample voice</button><button type="button" id="spMic">Use microphone</button><label class="mini" style="display:inline-flex;align-items:center;min-height:44px;border-width:2px;border-radius:8px;padding:0 16px;font-size:14px" for="spFile">Play an audio file</label><input type="file" id="spFile" accept="audio/*" hidden><button type="button" id="spStop">Stop</button></div>
       <p class="stat" id="spS" aria-live="polite">Audio never leaves your browser.</p>
     </article>
   </div>
@@ -813,6 +857,122 @@ const isDark=()=>{const t=document.documentElement.dataset.theme;return t=='dark
 const PAL=()=>isDark()?{bg:[13,28,36],ink:[233,239,233],a:[255,95,174],b:[224,150,95]}:{bg:[251,251,242],ink:[19,36,46],a:[214,18,126],b:[61,126,166]};
 const rgb=(c,al=1)=>`rgba(${c[0]},${c[1]},${c[2]},${al})`;
 const fit=(box,cv)=>{const W=box.clientWidth,H=box.clientHeight,dp=devicePixelRatio||1;if(cv.width!=Math.round(W*dp)||cv.height!=Math.round(H*dp)){cv.width=Math.round(W*dp);cv.height=Math.round(H*dp)}const x=cv.getContext('2d');x.setTransform(dp,0,0,dp,0,0);return [x,W,H]};
+/* 3D helpers: z is up; yaw turns around z, pitch tilts the camera down; returns [screen x, screen y, depth] */
+const proj3=(yaw,pitch,cx,cy,sc,dist)=>{const cY=Math.cos(yaw),sY=Math.sin(yaw),cP=Math.cos(pitch),sP=Math.sin(pitch);
+ return (x,y,z)=>{const X=x*cY-y*sY,Y=x*sY+y*cY,v=z*cP+Y*sP,d=Y*cP-z*sP,f=dist/(dist+d);return [cx+X*sc*f,cy-v*sc*f,d,f]}};
+const orbit=(el,s,draw,onTap,onKey)=>{let p=null;const cl=v=>Math.min(1.45,Math.max(.12,v));
+ el.addEventListener('pointerdown',e=>{p={x:e.clientX,y:e.clientY,yaw:s.yaw,pitch:s.pitch,m:0};try{el.setPointerCapture(e.pointerId)}catch(_){}});
+ el.addEventListener('pointermove',e=>{if(!p)return;const dx=e.clientX-p.x,dy=e.clientY-p.y;p.m=Math.max(p.m,Math.abs(dx)+Math.abs(dy));if(p.m<4)return;s.user=true;s.yaw=p.yaw+dx*.01;if(e.pointerType!='touch')s.pitch=cl(p.pitch+dy*.008);draw()});
+ el.addEventListener('pointerup',e=>{if(p&&p.m<6&&onTap){const b=el.getBoundingClientRect();onTap(e.clientX-b.left,e.clientY-b.top)}p=null});
+ el.addEventListener('pointercancel',()=>p=null);
+ el.addEventListener('keydown',e=>{if(e.key=='Enter'&&onKey){e.preventDefault();onKey();return}const k={ArrowLeft:[-.15,0],ArrowRight:[.15,0],ArrowUp:[0,.1],ArrowDown:[0,-.1]}[e.key];if(!k)return;e.preventDefault();s.user=true;s.yaw+=k[0];s.pitch=cl(s.pitch+k[1]);draw()})};
+/* Hero: a voice as a 3D spectrogram landscape (frequency across, time toward you, loudness up) */
+{const hd=document.querySelector('header.band'),cv=document.getElementById('h3d'),RW=30,CL=80;
+ let t=4,yaw=-.32,pitch=.58,ty=-.32,tp=.58,vis=true,raf=0,last=0,sea=null;
+ const amp=(x,s)=>{const g=(c,w)=>Math.exp(-((x-c)**2)/w),f1=-.6+.22*Math.sin(s*.43),f2=.02+.38*Math.sin(s*.23+1.3),f3=.62+.14*Math.sin(s*.51+2),e=Math.max(0,.35+.65*Math.sin(s*.8)*Math.sin(s*.31+.6));
+  return e*(g(f1,.018)+.75*g(f2,.012)+.45*g(f3,.008))*(.8+.2*Math.cos(x*40))+.04};
+ const draw=()=>{const W=hd.clientWidth,H=hd.clientHeight,dp=Math.min(2,devicePixelRatio||1);if(!W)return;
+  if(cv.width!=Math.round(W*dp)||cv.height!=Math.round(H*dp)){cv.width=Math.round(W*dp);cv.height=Math.round(H*dp)}
+  const c=cv.getContext('2d');c.setTransform(dp,0,0,dp,0,0);c.clearRect(0,0,W,H);
+  sea=sea||getComputedStyle(hd).backgroundColor;const pl=PAL(),br=isDark()?[224,150,95]:[168,85,27],wide=W>900;
+  const P=proj3(yaw,pitch,wide?W*.7:W*.5,wide?Math.min(H*.3,300):Math.min(H*.2,200),wide?Math.min(W*.34,480):W*.5,3.2);
+  for(let j=0;j<RW;j++){const y=1-2*j/(RW-1),s=t-j*.32,row=[],near=j/(RW-1);
+   for(let i=0;i<=CL;i++){const x=-1+2*i/CL,a=amp(x,s);row.push([...P(x*1.25,y,a*.5),a])}
+   const b0=P(-1.25,y,0),b1=P(1.25,y,0);c.beginPath();c.moveTo(b0[0],b0[1]);row.forEach(p=>c.lineTo(p[0],p[1]));c.lineTo(b1[0],b1[1]);c.closePath();c.fillStyle=sea;c.fill();
+   c.lineWidth=1+near*.6;c.strokeStyle=rgb(br,.25+.5*near);c.beginPath();row.forEach((p,k)=>k?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.stroke();
+   c.strokeStyle=rgb(pl.a,.35+.6*near);c.lineWidth=1.4+near;c.beginPath();let on=false;row.forEach(p=>{if(p[4]>.42){on?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]);on=true}else on=false});c.stroke()}};
+ const loop=now=>{raf=0;if(!vis||document.hidden)return;const dt=Math.min(50,now-(last||now));last=now;t+=dt*.0011;yaw+=(ty-yaw)*.05;pitch+=(tp-pitch)*.05;draw();raf=requestAnimationFrame(loop)};
+ const kick=()=>{if(!raf&&!RM&&vis&&!document.hidden){last=0;raf=requestAnimationFrame(loop)}};
+ const hio=new IntersectionObserver(es=>{vis=es[0].isIntersecting;kick()});hio.observe(hd);
+ document.addEventListener('visibilitychange',kick);
+ if(!RM&&matchMedia('(pointer:fine)').matches)addEventListener('pointermove',e=>{ty=-.32+(e.clientX/innerWidth-.5)*.35;tp=.58+(e.clientY/innerHeight-.5)*.18},{passive:true});
+ const hro=new ResizeObserver(()=>{if(!raf)draw()});hro.observe(hd);REDRAW.push(()=>{sea=null;draw()});
+ draw();kick();}
+/* Cards tilt in 3D under the pointer */
+{if(!RM&&matchMedia('(hover:hover) and (pointer:fine)').matches)document.querySelectorAll('.demo,.card,.app').forEach(el=>{
+  el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+   el.style.transition='transform .08s,box-shadow .2s';el.style.transform=`perspective(900px) rotateX(${(-y*8).toFixed(2)}deg) rotateY(${(x*10).toFixed(2)}deg) translateZ(8px)`;
+   el.style.setProperty('--cx',e.clientX-r.left+'px');el.style.setProperty('--cy',e.clientY-r.top+'px')});
+  el.addEventListener('pointerleave',()=>{el.style.transition='transform .4s cubic-bezier(.2,.8,.2,1),box-shadow .2s';el.style.transform=''})})}
+/* 3D: gradient descent on a loss surface */
+{const box=document.getElementById('gdBox'),cv=document.getElementById('gd'),sS=document.getElementById('gdS'),lS=document.getElementById('gdLr'),lg=document.getElementById('gdL');
+ const SF={'Two valleys':(u,v)=>.15*(u*u+v*v)-.5*Math.exp(-((u-.45)**2+(v-.35)**2)/.09)-.32*Math.exp(-((u+.5)**2+(v+.4)**2)/.12),
+  'Ravine':(u,v)=>{const x=1.6*u,y=1.6*v+.6;return Math.log(1+(1-x)**2+8*(y-x*x)**2)},
+  'Saddle':(u,v)=>.45*u*u-.55*v*v+.7*v**4,
+  'Bowl':(u,v)=>.12*u*u+.9*v*v};
+ const ST={'Two valleys':[-.15,.95],'Ravine':[-.85,.75],'Saddle':[.9,.03],'Bowl':[-.9,.8]};
+ const N=36,s3={yaw:-.6,pitch:.78};let f,lo,hi,Z,O=[],raf=0,start,scr=[],seed=21;
+ const R=()=>(seed=seed*16807%2147483647)/2147483647;
+ const z=(u,v)=>(f(u,v)-lo)/(hi-lo)*.9;
+ const setS=()=>{f=SF[sS.value];lo=1e9;hi=-1e9;const A=[];for(let j=0;j<=N;j++)for(let i=0;i<=N;i++){const val=f(i/N*2-1,j/N*2-1);A.push(val);lo=Math.min(lo,val);hi=Math.max(hi,val)}Z=A.map(v=>(v-lo)/(hi-lo)*.9);start=ST[sS.value].slice()};
+ const grad=(u,v)=>{const e=1e-4;return [(z(u+e,v)-z(u-e,v))/(2*e),(z(u,v+e)-z(u,v-e))/(2*e)]};
+ const OPT=[['Gradient descent','ink'],['Momentum','y'],['Adam','a']];
+ const reset=()=>{O=OPT.map(([n,c])=>({n,c,p:start.slice(),path:[start.slice()],w:[0,0],m:[0,0],s:[0,0],t:0}))};
+ const step=()=>{const lr=+lS.value;let mv=0;O.forEach(o=>{const g=grad(o.p[0],o.p[1]),q=o.p.slice();o.t++;
+   for(let k=0;k<2;k++){if(o.n=='Momentum'){o.w[k]=.9*o.w[k]+g[k];o.p[k]-=lr*o.w[k]}else if(o.n=='Adam'){o.m[k]=.9*o.m[k]+.1*g[k];o.s[k]=.999*o.s[k]+.001*g[k]*g[k];o.p[k]-=lr*(o.m[k]/(1-.9**o.t))/(Math.sqrt(o.s[k]/(1-.999**o.t))+1e-8)}else o.p[k]-=lr*g[k];o.p[k]=Math.max(-1,Math.min(1,o.p[k]))}
+   mv+=Math.abs(o.p[0]-q[0])+Math.abs(o.p[1]-q[1]);o.path.push(o.p.slice())});return mv};
+ const col=k=>{const p=PAL();return k=='ink'?p.ink:k=='y'?(isDark()?[255,214,90]:[214,150,0]):p.a};
+ const draw=()=>{const [c,W,H]=fit(box,cv);if(!W)return;const pl=PAL(),dk=isDark(),P=proj3(s3.yaw,s3.pitch,W/2,H*.56,Math.min(W,H)*.36,4.5);c.clearRect(0,0,W,H);
+  const V=[];for(let j=0;j<=N;j++)for(let i=0;i<=N;i++){const u=i/N*2-1,v=j/N*2-1,zz=Z[j*(N+1)+i];V.push([...P(u,v,zz-.45),u,v,zz])}scr=V;
+  const Q=[];for(let j=0;j<N;j++)for(let i=0;i<N;i++){const a=j*(N+1)+i,q=[V[a],V[a+1],V[a+N+2],V[a+N+1]];Q.push([q,(q[0][2]+q[1][2]+q[2][2]+q[3][2])/4])}
+  Q.sort((a,b)=>b[1]-a[1]);
+  const lowC=dk?[30,95,125]:[70,140,180],hiC=dk?[224,150,95]:[168,85,27],L=[-.4,-.5,.77],d=2/N;
+  Q.forEach(([q])=>{const z1=q[1][6]-q[0][6],z3=q[3][6]-q[0][6],n=[-z1*d,-d*z3,d*d],sh=.5+.5*Math.max(0,(n[0]*L[0]+n[1]*L[1]+n[2]*L[2])/Math.hypot(...n)),h=(q[0][6]+q[2][6])/1.8;
+   const cc=lowC.map((x,k)=>Math.round((x+(hiC[k]-x)*h)*sh));c.beginPath();c.moveTo(q[0][0],q[0][1]);for(let k=1;k<4;k++)c.lineTo(q[k][0],q[k][1]);c.closePath();c.fillStyle=`rgb(${cc})`;c.fill();c.strokeStyle=rgb(pl.bg,.16);c.lineWidth=.6;c.stroke()});
+  O.forEach(o=>{const pc=col(o.c),pts=o.path.map(([u,v])=>P(u,v,z(u,v)-.44));c.lineJoin='round';
+   c.beginPath();pts.forEach(([x,y],k)=>k?c.lineTo(x,y):c.moveTo(x,y));c.strokeStyle=rgb(pl.bg,.85);c.lineWidth=5;c.stroke();c.strokeStyle=rgb(pc);c.lineWidth=2.5;c.stroke();
+   const e=pts[pts.length-1];c.beginPath();c.arc(e[0],e[1],5.5,0,7);c.fillStyle=rgb(pc);c.fill();c.lineWidth=2;c.strokeStyle=rgb(pl.bg);c.stroke()});
+  const s=P(start[0],start[1],z(start[0],start[1])-.44);c.beginPath();c.arc(s[0],s[1],8,0,7);c.strokeStyle=rgb(pl.ink);c.lineWidth=2;c.stroke();
+  c.fillStyle=rgb(pl.ink,.75);c.font='600 12px Overpass,sans-serif';c.textAlign='left';c.fillText('height = loss',8,16);
+  const best=Math.max(0,Math.min(...O.map(o=>z(o.p[0],o.p[1]))));
+  lg.innerHTML=O.map(o=>{const l=Math.max(0,z(o.p[0],o.p[1]));return `<span><i style="background:${rgb(col(o.c))}"></i>${o.n}: loss ${l.toFixed(3)}${l-best<.002?' ✓':''}</span>`}).join('')+`<span>${O[0].t} steps</span>`};
+ const anim=()=>{cancelAnimationFrame(raf);reset();if(RM){for(let i=0;i<300;i++)step();draw();return}let n=0;const tick=()=>{let mv=0;for(let k=0;k<3;k++)mv+=step();n+=3;draw();if(n<300&&mv>1e-6)raf=requestAnimationFrame(tick)};tick()};
+ const tap=(x,y)=>{let b=null,bd=1e9;scr.forEach(p=>{const dd=Math.hypot(p[0]-x,p[1]-y)+p[2]*3;if(dd<bd){bd=dd;b=p}});if(b&&Math.hypot(b[0]-x,b[1]-y)<40){start=[b[4],b[5]];anim()}};
+ orbit(box,s3,draw,tap,anim);
+ document.getElementById('gdGo').addEventListener('click',anim);
+ document.getElementById('gdRnd').addEventListener('click',()=>{start=[R()*1.8-.9,R()*1.8-.9];anim()});
+ sS.addEventListener('change',()=>{setS();anim()});lS.addEventListener('change',anim);
+ const gro=new ResizeObserver(draw);gro.observe(box);REDRAW.push(draw);
+ setS();reset();for(let i=0;i<300;i++)step();draw();}
+/* 3D: word vectors and analogies */
+{const box=document.getElementById('emBox'),cv=document.getElementById('em'),sA=document.getElementById('emA'),sB=document.getElementById('emB'),sC=document.getElementById('emC'),res=document.getElementById('emR'),pre=document.getElementById('emP');
+ const E={},GR={};let jit=17;const J=()=>((jit=jit*16807%2147483647)/2147483647-.5)*.05;
+ const add=(...a)=>a.reduce((s,v)=>s.map((x,k)=>x+v[k]));
+ const put=(g,w,v)=>{E[w]=v.map(x=>x+J());GR[w]=g};
+ const Pb=[-.95,.4,-.2],Gd=[0,0,.42],Ry=[.42,0,0],Yg=[0,-.4,0];
+ [['man',[]],['woman',[Gd]],['king',[Ry]],['queen',[Gd,Ry]],['boy',[Yg]],['girl',[Gd,Yg]],['prince',[Ry,Yg]],['princess',[Gd,Ry,Yg]]].forEach(([w,o])=>put('People',w,add(Pb,...o)));
+ const Cb=[.3,.8,-.35],Cp=[.38,.05,.4];[['Egypt','Cairo'],['France','Paris'],['Japan','Tokyo'],['Italy','Rome']].forEach(([a,b],i)=>{const v=add(Cb,[0,-.32*i,0]);put('Places',a,v);put('Places',b,add(v,Cp))});
+ const Vb=[-.5,-.8,.3],Tp=[0,.08,-.45];[['walk','walked'],['swim','swam'],['go','went'],['eat','ate']].forEach(([a,b],i)=>{const v=add(Vb,[.33*i,0,0]);put('Verbs',a,v);put('Verbs',b,add(v,Tp))});
+ const W=Object.keys(E),GC={People:'a',Places:'br',Verbs:'bl'};
+ const opts=['People','Places','Verbs'].map(g=>`<optgroup label="${g}">${W.filter(w=>GR[w]==g).map(w=>`<option>${w}</option>`).join('')}</optgroup>`).join('');
+ [sA,sB,sC].forEach(s=>s.innerHTML=opts);
+ const PR=[['man','king','woman'],['France','Paris','Egypt'],['walk','walked','swim'],['boy','girl','prince'],['Japan','Tokyo','Italy'],['go','went','eat']];
+ pre.innerHTML=PR.map((p,i)=>`<button class="mini" type="button" data-i="${i}" aria-pressed="${i==0}">${p[0]} → ${p[1]}, ${p[2]} → ?</button>`).join('');
+ const s3={yaw:-.5,pitch:.42};let hit=[],raf=0,vis=false;
+ const solve=()=>{const [a,b,c]=[sA.value,sB.value,sC.value],t=E[b].map((x,k)=>x-E[a][k]+E[c][k]);
+  const r=W.filter(w=>w!=a&&w!=b&&w!=c).map(w=>[w,Math.hypot(...E[w].map((x,k)=>x-t[k]))]).sort((x,y)=>x[1]-y[1]);return {a,b,c,t,best:r[0][0],d:r[0][1],next:r[1]}};
+ const colr=g=>{const p=PAL(),dk=isDark();return g=='a'?p.a:g=='br'?(dk?[224,150,95]:[168,85,27]):(dk?[110,180,220]:[61,126,166])};
+ const arrow=(c,a,b,cl,w,dash)=>{c.strokeStyle=cl;c.fillStyle=cl;c.lineWidth=w;c.setLineDash(dash||[]);c.beginPath();c.moveTo(a[0],a[1]);c.lineTo(b[0],b[1]);c.stroke();c.setLineDash([]);
+  if(dash)return;const an=Math.atan2(b[1]-a[1],b[0]-a[0]),h=10;c.beginPath();c.moveTo(b[0],b[1]);c.lineTo(b[0]-h*Math.cos(an-.4),b[1]-h*Math.sin(an-.4));c.lineTo(b[0]-h*Math.cos(an+.4),b[1]-h*Math.sin(an+.4));c.closePath();c.fill()};
+ const draw=()=>{const [c,Wd,H]=fit(box,cv);if(!Wd)return;const pl=PAL(),P=proj3(s3.yaw,s3.pitch,Wd/2,H*.45,Math.min(Wd,H)*.46,4);c.clearRect(0,0,Wd,H);
+  c.strokeStyle=rgb(pl.ink,.12);c.lineWidth=1;for(let k=-4;k<=4;k++){const g=k/4*1.1,a=P(g,-1.1,-.65),b=P(g,1.1,-.65),a2=P(-1.1,g,-.65),b2=P(1.1,g,-.65);c.beginPath();c.moveTo(a[0],a[1]);c.lineTo(b[0],b[1]);c.moveTo(a2[0],a2[1]);c.lineTo(b2[0],b2[1]);c.stroke()}
+  const s=solve(),sel=[s.a,s.b,s.c,s.best],pts=W.map(w=>[w,P(...E[w])]).sort((x,y)=>y[1][2]-x[1][2]);hit=pts;
+  pts.forEach(([w,p])=>{const fl=P(E[w][0],E[w][1],-.65);c.strokeStyle=rgb(pl.ink,.12);c.lineWidth=1;c.beginPath();c.moveTo(p[0],p[1]);c.lineTo(fl[0],fl[1]);c.stroke()});
+  const pA=P(...E[s.a]),pB=P(...E[s.b]),pC=P(...E[s.c]),pT=P(...s.t),pR=P(...E[s.best]);
+  arrow(c,pA,pB,rgb(pl.ink,.85),2.5);arrow(c,pC,pT,rgb(pl.a),2.5);arrow(c,pT,pR,rgb(pl.a,.8),1.5,[4,4]);
+  c.beginPath();c.arc(pT[0],pT[1],5,0,7);c.strokeStyle=rgb(pl.a);c.lineWidth=2;c.stroke();
+  pts.forEach(([w,p])=>{const on=sel.includes(w),r=(on?6:4.5)*p[3];c.beginPath();c.arc(p[0],p[1],r,0,7);c.fillStyle=rgb(colr(GC[GR[w]]),on?1:.7);c.fill();c.lineWidth=1.5;c.strokeStyle=rgb(pl.bg);c.stroke();
+   c.font=(on?'800 14px':'600 12px')+' Overpass,sans-serif';c.textAlign='left';c.lineWidth=3;c.lineJoin='round';c.strokeStyle=rgb(pl.bg,.9);c.strokeText(w,p[0]+r+3,p[1]+4);c.fillStyle=rgb(pl.ink,on?1:.6);c.fillText(w,p[0]+r+3,p[1]+4)});
+  res.innerHTML=`${esc(s.b)} − ${esc(s.a)} + ${esc(s.c)} lands nearest <b style="color:var(--mag)">${esc(s.best)}</b> (distance ${s.d.toFixed(2)}; next closest ${esc(s.next[0])}, ${s.next[1].toFixed(2)}).`};
+ const spin=()=>{raf=0;if(!vis||s3.user||RM)return;s3.yaw+=.0025;draw();raf=requestAnimationFrame(spin)};
+ const eio=new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis&&!raf)spin()});eio.observe(box);
+ const unpress=()=>[...pre.children].forEach(b=>b.setAttribute('aria-pressed','false'));
+ const tap=(x,y)=>{let b=null,bd=24;hit.forEach(([w,p])=>{const d=Math.hypot(p[0]-x,p[1]-y);if(d<bd){bd=d;b=w}});if(b){sC.value=b;unpress();draw()}};
+ orbit(box,s3,draw,tap);
+ pre.addEventListener('click',e=>{const b=e.target.closest('.mini');if(!b)return;const p=PR[b.dataset.i];sA.value=p[0];sB.value=p[1];sC.value=p[2];[...pre.children].forEach(x=>x.setAttribute('aria-pressed',x==b));draw()});
+ [sA,sB,sC].forEach(s=>s.addEventListener('change',()=>{unpress();draw()}));
+ const ero=new ResizeObserver(draw);ero.observe(box);REDRAW.push(draw);
+ sA.value='man';sB.value='king';sC.value='woman';draw();}
 /* Neural network */
 {const box=document.getElementById('nnBox'),cv=document.getElementById('nn'),dS=document.getElementById('nnD'),lrS=document.getElementById('nnLr'),hS=document.getElementById('nnH'),hO=document.getElementById('nnHO'),go=document.getElementById('nnGo'),st=document.getElementById('nnS');
  let seed=3;const R=()=>(seed=seed*16807%2147483647)/2147483647,G=()=>{let u=0;for(let i=0;i<6;i++)u+=R();return (u-3)*0.7};
@@ -850,16 +1010,27 @@ const fit=(box,cv)=>{const W=box.clientWidth,H=box.clientHeight,dp=devicePixelRa
 {const box=document.getElementById('spBox'),cv=document.getElementById('sp'),st=document.getElementById('spS'),fileI=document.getElementById('spFile');
  let ac=null,an=null,src=null,stream=null,raf=0,buf;
  const cmap=v=>{const p=PAL();const s=[p.bg,[168,85,27],p.a,[255,236,180]];const t=Math.min(.999,v)*3,i=Math.floor(t),f=t-i;return s[i].map((c,k)=>Math.round(c+(s[i+1][k]-c)*f))};
- const blank=()=>{const [c,W,H]=fit(box,cv);c.fillStyle=rgb(PAL().bg);c.fillRect(0,0,W,H);c.fillStyle=rgb(PAL().ink,.55);c.font='600 14px Overpass,sans-serif';c.textAlign='center';c.fillText('Press "Use microphone" and say something',W/2,H/2)};
+ const blank=()=>{const [c,W,H]=fit(box,cv);c.fillStyle=rgb(PAL().bg);c.fillRect(0,0,W,H);c.fillStyle=rgb(PAL().ink,.55);c.font='600 14px Overpass,sans-serif';c.textAlign='center';c.fillText('Press "Play a sample voice", or use your microphone',W/2,H/2)};
  const stop=()=>{cancelAnimationFrame(raf);if(src){try{src.stop&&src.stop()}catch(_){}src.disconnect()}src=null;if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}};
- const start=node=>{if(!an){an=ac.createAnalyser();an.fftSize=1024;an.smoothingTimeConstant=.2;buf=new Uint8Array(an.frequencyBinCount)}node.connect(an);
+ const start=node=>{if(!an){an=ac.createAnalyser();an.fftSize=1024;an.smoothingTimeConstant=.2;buf=new Uint8Array(an.frequencyBinCount)}try{an.disconnect()}catch(_){}node.connect(an);
    const [c0,W0,H0]=fit(box,cv);c0.fillStyle=rgb(PAL().bg);c0.fillRect(0,0,W0,H0);
    const tick=()=>{const dp=devicePixelRatio||1,c=cv.getContext('2d'),W=cv.width,H=cv.height,w=Math.max(2,Math.round(2*dp));an.getByteFrequencyData(buf);
      c.setTransform(1,0,0,1,0,0);c.drawImage(cv,-w,0);const bins=Math.floor(buf.length*.45);
      for(let y=0;y<H;y++){const b=Math.floor((1-y/H)**1.6*bins),v=buf[b]/255,[r,g,bl]=cmap(v);c.fillStyle=`rgb(${r},${g},${bl})`;c.fillRect(W-w,y,w,1)}
      raf=requestAnimationFrame(tick)};tick()};
  const ctx=()=>{ac=ac||new (window.AudioContext||window.webkitAudioContext)();return ac.resume()};
- document.getElementById('spMic').addEventListener('click',async()=>{stop();try{await ctx();stream=await navigator.mediaDevices.getUserMedia({audio:true});src=ac.createMediaStreamSource(stream);start(src);st.textContent='Listening. Try a vowel, then a whistle, then "s". Audio never leaves your browser.'}catch(e){st.textContent='Microphone not available here. Play an audio file instead.'}});
+ document.getElementById('spMic').addEventListener('click',async()=>{stop();try{await ctx();stream=await navigator.mediaDevices.getUserMedia({audio:true});src=ac.createMediaStreamSource(stream);start(src);st.textContent='Listening. Try a vowel, then a whistle, then "s". Audio never leaves your browser.'}catch(e){st.textContent='Microphone blocked or not found here. Press "Play a sample voice" or open an audio file instead.'}});
+ /* built-in sample: a synthetic voice (vowels a-i-u-e), an "s" and a whistle, so the demo works with no microphone or file */
+ document.getElementById('spDemo').addEventListener('click',async()=>{stop();try{await ctx();const t0=ac.currentTime+.05,mg=ac.createGain(),vg=ac.createGain();mg.gain.value=.5;vg.gain.value=0;vg.connect(mg);mg.connect(ac.destination);
+   const o=ac.createOscillator();o.type='sawtooth';[[0,115],[.6,150],[1.2,105],[2,135]].forEach(([d,f],i)=>i?o.frequency.linearRampToValueAtTime(f,t0+d):o.frequency.setValueAtTime(f,t0));
+   const VW=[[800,1200,2500],[300,2300,3000],[320,800,2300],[500,1800,2500]];
+   [0,1,2].forEach(k=>{const f=ac.createBiquadFilter(),g=ac.createGain();f.type='bandpass';f.Q.value=6;g.gain.value=[3,2,1.2][k];VW.forEach((v,i)=>i?f.frequency.linearRampToValueAtTime(v[k],t0+i*.5+.12):f.frequency.setValueAtTime(v[k],t0));o.connect(f);f.connect(g);g.connect(vg)});
+   vg.gain.setValueAtTime(0,t0);vg.gain.linearRampToValueAtTime(1,t0+.06);vg.gain.setValueAtTime(1,t0+1.95);vg.gain.linearRampToValueAtTime(0,t0+2.1);o.start(t0);o.stop(t0+2.2);
+   const nb=ac.createBuffer(1,ac.sampleRate*.45|0,ac.sampleRate),nd=nb.getChannelData(0);for(let i=0;i<nd.length;i++)nd[i]=Math.random()*2-1;
+   const ns=ac.createBufferSource(),hp=ac.createBiquadFilter(),ng=ac.createGain();ns.buffer=nb;hp.type='highpass';hp.frequency.value=4500;ng.gain.setValueAtTime(0,t0+2.3);ng.gain.linearRampToValueAtTime(.5,t0+2.36);ng.gain.setValueAtTime(.5,t0+2.65);ng.gain.linearRampToValueAtTime(0,t0+2.75);ns.connect(hp);hp.connect(ng);ng.connect(mg);ns.start(t0+2.3);
+   const w=ac.createOscillator(),wg=ac.createGain();w.frequency.setValueAtTime(900,t0+2.95);w.frequency.exponentialRampToValueAtTime(2600,t0+3.7);wg.gain.setValueAtTime(0,t0+2.95);wg.gain.linearRampToValueAtTime(.35,t0+3.02);wg.gain.setValueAtTime(.35,t0+3.62);wg.gain.linearRampToValueAtTime(0,t0+3.72);w.connect(wg);wg.connect(mg);w.start(t0+2.95);w.stop(t0+3.8);
+   src=mg;start(mg);const me=mg;w.onended=()=>{setTimeout(()=>{if(src===me){cancelAnimationFrame(raf);src=null;st.textContent='Done. Bright bands that jump with each vowel, a hiss high up for "s", then a rising whistle. Try your own voice or a file.'}},250)};
+   st.textContent='Playing a synthetic voice: vowels a, i, u, e, then "s", then a whistle.'}catch(e){st.textContent='Audio is not available in this browser.'}});
  fileI.addEventListener('change',async()=>{const f=fileI.files[0];if(!f)return;stop();try{await ctx();const ab=await ac.decodeAudioData(await f.arrayBuffer());src=ac.createBufferSource();src.buffer=ab;start(src);an.connect(ac.destination);src.start();src.onended=()=>{cancelAnimationFrame(raf);an.disconnect()};st.textContent='Playing '+f.name+'.'}catch(e){st.textContent='Could not read that file. Try an MP3 or WAV.'}fileI.value=''});
  document.getElementById('spStop').addEventListener('click',()=>{stop();if(an)try{an.disconnect()}catch(_){};st.textContent='Stopped. Audio never leaves your browser.'});
  new ResizeObserver(()=>{if(!src)blank()}).observe(box);}
@@ -923,7 +1094,7 @@ const fit=(box,cv)=>{const W=box.clientWidth,H=box.clientHeight,dp=devicePixelRa
  const go=h=>()=>document.querySelector(h).scrollIntoView({behavior:RM?'auto':'smooth'});
  const pg=i=>()=>{__pg(i);go('#lab')()};
  const C=[...[...document.querySelectorAll('nav .lk a')].map(a=>[a.textContent,'Go to section',go(a.getAttribute('href'))]),
-  ['LoRA calculator','Playground',pg(0)],['Word error rate','Playground',pg(0)],['K-Means clustering','Playground',pg(1)],['Convolution filters','Playground',pg(1)],['Train a neural network','Playground',pg(2)],['See your voice (spectrogram)','Playground',pg(2)],['BPE tokenizer','Playground',pg(3)],['Precision and recall','Playground',pg(3)],
+  ['LoRA calculator','Playground',pg(0)],['Word error rate','Playground',pg(0)],['Gradient descent in 3D','Playground',pg(1)],['Word vectors in 3D','Playground',pg(1)],['K-Means clustering','Playground',pg(2)],['Convolution filters','Playground',pg(2)],['Train a neural network','Playground',pg(3)],['See your voice (spectrogram)','Playground',pg(3)],['BPE tokenizer','Playground',pg(4)],['Precision and recall','Playground',pg(4)],
   ['Switch light / dark theme','Action',()=>__theme()],['Copy email address','Action',()=>document.getElementById('copy').click()],
   ['Open GitHub','Link',()=>open('https://github.com/MoustafaAliAshour','_blank','noopener')],['Open LinkedIn','Link',()=>open('https://linkedin.com/in/moustafa-ashour0','_blank','noopener')]];
  if(/github\.io$/.test(location.hostname))C.push(['Download CV (PDF)','Action',()=>{const a=document.createElement('a');a.href='Moustafa_Ashour_CV.pdf';a.download='';a.click()}]);

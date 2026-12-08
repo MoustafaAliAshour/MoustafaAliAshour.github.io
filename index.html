@@ -218,6 +218,12 @@ a:focus-visible{outline:3px solid var(--mag);outline-offset:2px}
 .row output{text-align:right;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
 .insight{margin:0;padding:10px 14px;border-left:4px solid var(--mag);background:color-mix(in srgb,var(--sea) 40%,transparent);font-size:15px;font-weight:600;max-width:none}
 .note{font-size:13px;color:var(--mute);margin:12px 0 0}
+.cmpw{overflow-x:auto;margin:10px 0 14px}
+.cmp{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cmp th,.cmp td{padding:6px 6px;border-bottom:1px solid var(--line);text-align:right}
+.cmp th{font-size:12px;color:var(--mute);font-weight:700}
+.cmp th:first-child,.cmp td:first-child{text-align:left;font-weight:700}
+.cmp tr.hi td{color:var(--mag)}
 .flow{display:grid;gap:8px}
 .step{display:grid;grid-template-columns:2.2em minmax(0,1fr);gap:12px;align-items:center;padding:10px 12px;border-radius:8px;background:color-mix(in srgb,var(--sea) 45%,transparent)}
 .step i{font-style:normal;font-weight:800;width:2.2em;height:2.2em;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--bg);font-size:14px}
@@ -598,7 +604,7 @@ nav .av{width:34px;height:34px;margin-right:-12px}
 
   <article class="case">
     <div>
-      <div class="kick">Speech · deep learning · 2026 · team of two</div>
+      <div class="kick">Speech · deep learning · 2026 · solo project</div>
       <h3>Arabic speech recognition: LoRA beat full fine-tuning while training 2.2% of the model</h3>
       <ul>
         <li>Reproduced an AbjadNLP 2026 paper: fine-tuned the 300M-parameter XLS-R model on 34 hours of Common Voice Arabic, three ways.</li>
@@ -614,6 +620,16 @@ nav .av{width:34px;height:34px;margin-right:-12px}
       <div class="bars" id="wer" role="tabpanel"></div>
       <h4 style="margin-top:22px">Decoding, same 400-clip subset (word error rate)</h4>
       <div class="bars" id="dec"></div>
+      <h4 style="margin-top:22px">Final comparison, test set</h4>
+      <div class="cmpw" tabindex="0" role="region" aria-label="Final comparison of fine-tuning methods"><table class="cmp">
+        <thead><tr><th scope="col">Method</th><th scope="col">WER %</th><th scope="col">CER %</th><th scope="col">Params trained</th><th scope="col">% trained</th><th scope="col">Size MB</th><th scope="col">Train min</th></tr></thead>
+        <tbody>
+          <tr><td>Full fine-tune</td><td>24.28</td><td>6.97</td><td>311,265,444</td><td>98.67</td><td>1,262.0</td><td>396.9</td></tr>
+          <tr class="hi"><td>LoRA</td><td>23.04</td><td>6.24</td><td>7,114,788</td><td>2.21</td><td>28.5</td><td>408.0</td></tr>
+          <tr><td>DoRA</td><td>25.60</td><td>6.85</td><td>7,335,972</td><td>2.27</td><td>29.4</td><td>506.0</td></tr>
+          <tr><td>LoRA, DoRA's epochs</td><td>24.29</td><td>6.56</td><td>7,114,788</td><td>2.21</td><td>28.5</td><td>238.8</td></tr>
+        </tbody></table></div>
+      <p class="note" style="margin:-6px 0 14px">Real-time factor is 0.0038 for all four methods: the same inference speed.</p>
       <p class="insight">At equal epochs LoRA still beat DoRA, 24.3% to 25.6%, in less than half the training time.</p>
       <p class="note">Paper: Alshehri et al., AbjadNLP 2026, LoRA on the full training split.</p>
     </div>
